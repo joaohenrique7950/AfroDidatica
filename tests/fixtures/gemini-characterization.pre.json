@@ -1,0 +1,1572 @@
+{
+  "_meta": {
+    "purpose": "Phase 2 backend modularization characterization: expected behaviour captured from the PRE-refactor server. Do not regenerate to accommodate changes.",
+    "capturedFrom": "server.ts at 6a2be3dd737398b00a89f76e00ff47f5e5ec0126 (LF-normalised sha256 acdecaef5f4dcf00f9972328ddf3460accea7c3e9c16ee2e9146c28449f0ba46)",
+    "capturedWith": "v22.23.5"
+  },
+  "records": [
+    {
+      "id": "P01-pt-lesson_plan-full",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Plano de Aula - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nSPECIAL PEDAGOGICAL TOPICS ENCOURAGED BY THE EDUCATOR:\nSocial Complexity & Scale (territory size, population levels, settlement and city sizes), unknown_focus_key\n*Instructions*: The generated pedagogical materials MUST explicitly prioritize, investigate, or formulate primary analysis questions and discussions about these specific topics to suit the teacher's regional curricula.\n\nPRIMARY DOCUMENTARY EVIDENCE:\n- Title: Estela sintética de teste\n- Epigraph Source: Fonte fictícia A\n- Excerpt Transcript: \"Texto sintético em português.\"\n*Instructions*: The pedagogical tool MUST outline a specific, hands-on, critical literacy analysis exercise of this primary text segment for students. Turn this into a focal point of their empirical training.\n\nRECOMMENDED ACADEMIC BIBLIOGRAPHY FOR TEACHER SUPPORT:\n- Author/Date: Autora Fictícia (2001)\n- Title: Obra de teste sintética\n- Context/Note: Nota sintética pt\n*Instructions*: Cite this reference explicitly inside the teacher's grounding guides so that the schoolteacher can back their classes with state-of-the-art historiographical consensus.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso ao Professor:** *Este material foi gerado por IA. Recomendamos a revisão pedagógica e o cruzamento de dados com a coleção \"História Geral da África\" (UNESCO) antes da aplicação em sala.*\n\n### 📖 A História de Hoje\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palavras Novas (Glossário)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Hora de Pensar! (Exercício Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para o Professor Explorar Mais\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Portuguese.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P02-en-activity-ptOnlyDoc-bareBib",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Activity Sheet - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nPRIMARY DOCUMENTARY EVIDENCE:\n- Title: Documento só em português\n- Epigraph Source: Fonte só em português\n- Excerpt Transcript: \"Conteúdo só em português, com \"aspas\" e ${chaves}.\"\n*Instructions*: The pedagogical tool MUST outline a specific, hands-on, critical literacy analysis exercise of this primary text segment for students. Turn this into a focal point of their empirical training.\n\nRECOMMENDED ACADEMIC BIBLIOGRAPHY FOR TEACHER SUPPORT:\n- Author/Date: Autor Sem Data (n.d.)\n- Title: Obra sem ano nem nota\n- Context/Note: \n*Instructions*: Cite this reference explicitly inside the teacher's grounding guides so that the schoolteacher can back their classes with state-of-the-art historiographical consensus.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: English.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P03-fr-didactic_sequence-allFocus",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Séquence Didactique - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nSPECIAL PEDAGOGICAL TOPICS ENCOURAGED BY THE EDUCATOR:\nSocial Complexity & Scale (territory size, population levels, settlement and city sizes), Administrative Systems & Bureaucracy (state organization levels, central government structure, formal hierarchies, taxation and official roles), Writing Systems & Primary Sources (epigraphy, royal records, scriptures like Ge'ez, Demotic, Hieroglyphs, or West African script traditions), Belief Systems & Religious Philosophy (sacred architecture, cosmic orders such as Ma'at, divine kingship rules), Global Trade Networks & Commodity Routes (Trans-Saharan salt and gold caravans, Red Sea maritime exports), Gender Roles & Queen Mother Matriarchies (the political, spiritual, and military agency of female Kandakes and queen mothers)\n*Instructions*: The generated pedagogical materials MUST explicitly prioritize, investigate, or formulate primary analysis questions and discussions about these specific topics to suit the teacher's regional curricula.\n\nPRIMARY DOCUMENTARY EVIDENCE:\n- Title: Stèle synthétique\n- Epigraph Source: Source fictive A\n- Excerpt Transcript: \"Texte synthétique.\"\n*Instructions*: The pedagogical tool MUST outline a specific, hands-on, critical literacy analysis exercise of this primary text segment for students. Turn this into a focal point of their empirical training.\n\nRECOMMENDED ACADEMIC BIBLIOGRAPHY FOR TEACHER SUPPORT:\n- Author/Date: Autora Fictícia (2001)\n- Title: Obra de teste sintética\n- Context/Note: Nota sintética pt\n*Instructions*: Cite this reference explicitly inside the teacher's grounding guides so that the schoolteacher can back their classes with state-of-the-art historiographical consensus.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Avis à l'Enseignant :** *Ce matériel a été généré par l'IA. Nous recommandons une révision pédagogique et un croisement des données avec la collection \"Histoire générale de l'Afrique\" (UNESCO) avant toute application en classe.*\n\n### 📖 L'Histoire d'Aujourd'hui\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Mots Nouveaux (Glossaire)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Moment de Réflexion ! (Exercice Formatif)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Pour l'Enseignant d'Aller Plus Loin\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: French.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P04-es-lesson_plan-minimal-undefinedFields",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Plan de Clase - Gran Zimbabue",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Gran Zimbabue' mapped to the target age/school profile of 'undefined' with duration metric of 'undefined' and syllabus alignment of 'undefined'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Gran Zimbabue\nChronological Layer: undefined (undefined)\nGeodemographics: undefined\nCore Historical overview: undefined\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso al Profesor:** *Este material fue generado por IA. Recomendamos la revisión pedagógica y el cruce de datos con la colección \"Historia General de África\" (UNESCO) antes de la aplicación en el aula.*\n\n### 📖 La Historia de Hoy\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palabras Nuevas (Glosario)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ ¡Hora de Pensar! (Ejercicio Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Gran Zimbabue no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para el Profesor Explorar Más\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Spanish.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P05-sw-activity-nonNative-ptFallback",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "activity - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nPRIMARY DOCUMENTARY EVIDENCE:\n- Title: Documento só em português\n- Epigraph Source: Fonte só em português\n- Excerpt Transcript: \"Conteúdo só em português, com \"aspas\" e ${chaves}.\"\n*Instructions*: The pedagogical tool MUST outline a specific, hands-on, critical literacy analysis exercise of this primary text segment for students. Turn this into a focal point of their empirical training.\n\nRECOMMENDED ACADEMIC BIBLIOGRAPHY FOR TEACHER SUPPORT:\n- Author/Date: Autora Fictícia (2001)\n- Title: Obra de teste sintética\n- Context/Note: Nota sintética pt\n*Instructions*: Cite this reference explicitly inside the teacher's grounding guides so that the schoolteacher can back their classes with state-of-the-art historiographical consensus.\n\n\n\nTranslate the teacher notice and the four section headings below into Swahili, keeping the emoji and Markdown markers.\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Swahili.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P06-zh-CN-didactic_sequence",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "didactic_sequence - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nSPECIAL PEDAGOGICAL TOPICS ENCOURAGED BY THE EDUCATOR:\nBelief Systems & Religious Philosophy (sacred architecture, cosmic orders such as Ma'at, divine kingship rules)\n*Instructions*: The generated pedagogical materials MUST explicitly prioritize, investigate, or formulate primary analysis questions and discussions about these specific topics to suit the teacher's regional curricula.\n\n\n\nTranslate the teacher notice and the four section headings below into Chinese (China), keeping the emoji and Markdown markers.\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Chinese (China).\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P07-pt-BR-regionalVariant-notNative",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "lesson_plan - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nPRIMARY DOCUMENTARY EVIDENCE:\n- Title: Estela sintética de teste\n- Epigraph Source: Fonte fictícia A\n- Excerpt Transcript: \"Texto sintético em português.\"\n*Instructions*: The pedagogical tool MUST outline a specific, hands-on, critical literacy analysis exercise of this primary text segment for students. Turn this into a focal point of their empirical training.\n\n\n\nTranslate the teacher notice and the four section headings below into Brazilian Portuguese, keeping the emoji and Markdown markers.\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Brazilian Portuguese.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P08-en-abc-IntlThrows-EnglishFallback",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "activity - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\n\nTranslate the teacher notice and the four section headings below into English, keeping the emoji and Markdown markers.\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: English.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P09-und-root",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "activity - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\n\nTranslate the teacher notice and the four section headings below into root, keeping the emoji and Markdown markers.\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: root.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P10-pt-unknownFormat",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Sequência Didática - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso ao Professor:** *Este material foi gerado por IA. Recomendamos a revisão pedagógica e o cruzamento de dados com a coleção \"História Geral da África\" (UNESCO) antes da aplicação em sala.*\n\n### 📖 A História de Hoje\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palavras Novas (Glossário)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Hora de Pensar! (Exercício Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para o Professor Explorar Mais\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Portuguese.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P11-yo-unknownFormat-rawTitle",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "podcast - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\n\nTranslate the teacher notice and the four section headings below into Yoruba, keeping the emoji and Markdown markers.\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Yoruba.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P12-en-emptyFocusArray-numericFields-templateChars",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Lesson Plan - Kush ${injected} \"quoted\" `tick`",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Kush ${injected} \"quoted\" `tick`' mapped to the target age/school profile of '7' with duration metric of '90' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Kush ${injected} \"quoted\" `tick`\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Kush ${injected} \"quoted\" `tick` no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: English.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P13-es-bibNoteMissingLanguage",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Ficha de Actividades - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nRECOMMENDED ACADEMIC BIBLIOGRAPHY FOR TEACHER SUPPORT:\n- Author/Date: Autora Fictícia (2001)\n- Title: Obra de teste sintética\n- Context/Note: Nota sintética pt\n*Instructions*: Cite this reference explicitly inside the teacher's grounding guides so that the schoolteacher can back their classes with state-of-the-art historiographical consensus.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso al Profesor:** *Este material fue generado por IA. Recomendamos la revisión pedagógica y el cruce de datos con la colección \"Historia General de África\" (UNESCO) antes de la aplicación en el aula.*\n\n### 📖 La Historia de Hoy\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palabras Nuevas (Glosario)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ ¡Hora de Pensar! (Ejercicio Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para el Profesor Explorar Más\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Spanish.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "P20-missing-all",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Missing required parameters (language, pointName, format)."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "P21-missing-format",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Missing required parameters (language, pointName, format)."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "P22-empty-language",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Missing required parameters (language, pointName, format)."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "P23-numeric-language",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Invalid language code."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "P24-array-language",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Invalid language code."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "P25-uppercase-language",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Invalid language code."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "P26-underscore-language",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Invalid language code."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "P27-focus-as-string-TypeError",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "onboardingFocus.map is not a function"
+      },
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "onboardingFocus.map is not a function"
+        }
+      ]
+    },
+    {
+      "id": "P28-malformed-selectedDoc-TypeError",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Cannot read properties of undefined (reading 'en')"
+      },
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "Cannot read properties of undefined (reading 'en')"
+        }
+      ]
+    },
+    {
+      "id": "P29-empty-text",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Received an empty response from Gemini model."
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso ao Professor:** *Este material foi gerado por IA. Recomendamos a revisão pedagógica e o cruzamento de dados com a coleção \"História Geral da África\" (UNESCO) antes da aplicação em sala.*\n\n### 📖 A História de Hoje\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palavras Novas (Glossário)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Hora de Pensar! (Exercício Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para o Professor Explorar Mais\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Portuguese.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "Received an empty response from Gemini model."
+        }
+      ]
+    },
+    {
+      "id": "P30-null-text",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Received an empty response from Gemini model."
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso ao Professor:** *Este material foi gerado por IA. Recomendamos a revisão pedagógica e o cruzamento de dados com a coleção \"História Geral da África\" (UNESCO) antes da aplicação em sala.*\n\n### 📖 A História de Hoje\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palavras Novas (Glossário)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Hora de Pensar! (Exercício Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para o Professor Explorar Mais\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Portuguese.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "Received an empty response from Gemini model."
+        }
+      ]
+    },
+    {
+      "id": "P31-no-text-field",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Received an empty response from Gemini model."
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso ao Professor:** *Este material foi gerado por IA. Recomendamos a revisão pedagógica e o cruzamento de dados com a coleção \"História Geral da África\" (UNESCO) antes da aplicação em sala.*\n\n### 📖 A História de Hoje\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palavras Novas (Glossário)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Hora de Pensar! (Exercício Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para o Professor Explorar Mais\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Portuguese.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "Received an empty response from Gemini model."
+        }
+      ]
+    },
+    {
+      "id": "P32-upstream-Error",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "synthetic upstream failure"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Avis à l'Enseignant :** *Ce matériel a été généré par l'IA. Nous recommandons une révision pédagogique et un croisement des données avec la collection \"Histoire générale de l'Afrique\" (UNESCO) avant toute application en classe.*\n\n### 📖 L'Histoire d'Aujourd'hui\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Mots Nouveaux (Glossaire)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Moment de Réflexion ! (Exercice Formatif)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Pour l'Enseignant d'Aller Plus Loin\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: French.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "synthetic upstream failure"
+        }
+      ]
+    },
+    {
+      "id": "P33-upstream-non-Error",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Internal server error occurred while prompting model."
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Avis à l'Enseignant :** *Ce matériel a été généré par l'IA. Nous recommandons une révision pédagogique et un croisement des données avec la collection \"Histoire générale de l'Afrique\" (UNESCO) avant toute application en classe.*\n\n### 📖 L'Histoire d'Aujourd'hui\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Mots Nouveaux (Glossaire)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Moment de Réflexion ! (Exercice Formatif)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Pour l'Enseignant d'Aller Plus Loin\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: French.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "synthetic thrown string"
+        }
+      ]
+    },
+    {
+      "id": "P34-no-client-no-key",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+        }
+      ]
+    },
+    {
+      "id": "P35-no-key-takes-precedence-over-malformed-doc",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "Gemini Generation Error:",
+          "errorMessage": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+        }
+      ]
+    },
+    {
+      "id": "Q01-pt-full",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": [
+          {
+            "question": "Pergunta sintética?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerIndex": 2,
+            "explanation": "Explicação sintética."
+          }
+        ]
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Portuguese.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\nPrimary Document transcript to ground questions:\n\"Texto sintético em português.\"\n\nEducational focus areas: trade_networks, gender_history\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Portuguese.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q02-en-minimal",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": [
+          {
+            "question": "Pergunta sintética?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerIndex": 2,
+            "explanation": "Explicação sintética."
+          }
+        ]
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'undefined'.\nLanguage of outputs: English.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Meroë\nDescription: undefined\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Meroë'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in English.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q03-fr-ptOnlyDoc",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": [
+          {
+            "question": "Pergunta sintética?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerIndex": 2,
+            "explanation": "Explicação sintética."
+          }
+        ]
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: French.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\nPrimary Document transcript to ground questions:\n\"Conteúdo só em português, com \"aspas\" e ${chaves}.\"\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in French.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q04-sw-docWithoutContent",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": [
+          {
+            "question": "Pergunta sintética?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerIndex": 2,
+            "explanation": "Explicação sintética."
+          }
+        ]
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Swahili.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\nPrimary Document transcript to ground questions:\n\"\"\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Swahili.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q05-es-emptyFocus",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": [
+          {
+            "question": "Pergunta sintética?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerIndex": 2,
+            "explanation": "Explicação sintética."
+          }
+        ]
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Spanish.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Spanish.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q06-en-abc-IntlFallback",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": [
+          {
+            "question": "Pergunta sintética?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerIndex": 2,
+            "explanation": "Explicação sintética."
+          }
+        ]
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: English.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in English.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q07-zh-CN",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": [
+          {
+            "question": "Pergunta sintética?",
+            "options": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "answerIndex": 2,
+            "explanation": "Explicação sintética."
+          }
+        ]
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Chinese (China).\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\nEducational focus areas: religions\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Chinese (China).\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q08-object-not-array",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "questions": {
+          "unexpected": true
+        }
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Portuguese.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Portuguese.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q20-missing-all",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Missing required parameters (language, pointName)."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q21-missing-pointName",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Missing required parameters (language, pointName)."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q22-invalid-language",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Invalid language code."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q23-numeric-language",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Invalid language code."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "Q24-focus-as-string-TypeError",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "onboardingFocus.join is not a function"
+      },
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "Gemini Quiz Generation Error:",
+          "errorMessage": "onboardingFocus.join is not a function"
+        }
+      ]
+    },
+    {
+      "id": "Q25-empty-text",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Received empty response from Gemini."
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Portuguese.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Portuguese.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Quiz Generation Error:",
+          "errorMessage": "Received empty response from Gemini."
+        }
+      ]
+    },
+    {
+      "id": "Q26-invalid-JSON",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "<JSON.parse SyntaxError message>"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Portuguese.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Portuguese.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Quiz Generation Error:",
+          "errorMessage": "<JSON.parse SyntaxError message>"
+        }
+      ]
+    },
+    {
+      "id": "Q27-upstream-Error",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "synthetic quiz failure"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: English.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in English.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Quiz Generation Error:",
+          "errorMessage": "synthetic quiz failure"
+        }
+      ]
+    },
+    {
+      "id": "Q28-upstream-non-Error",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Failed to generate dynamic quiz."
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: English.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\n",
+          "config": {
+            "systemInstruction": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in English.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n",
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "consoleErrors": [
+        {
+          "label": "Gemini Quiz Generation Error:",
+          "errorMessage": "[object Object]"
+        }
+      ]
+    },
+    {
+      "id": "Q29-no-client-no-key",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "Gemini Quiz Generation Error:",
+          "errorMessage": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+        }
+      ]
+    },
+    {
+      "id": "Q30-no-key-takes-precedence-over-bad-focus",
+      "status": 500,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "Gemini Quiz Generation Error:",
+          "errorMessage": "GEMINI_API_KEY environment variable is required. Please set it in Settings > Secrets."
+        }
+      ]
+    },
+    {
+      "id": "H01-GET-pedagogy-404",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/gemini/generate-pedagogy</pre>\n</body>\n</html>\n",
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "H02-GET-quiz-404",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot GET /api/gemini/generate-quiz</pre>\n</body>\n</html>\n",
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "H03-POST-unknown-api-404",
+      "status": 404,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Error</title>\n</head>\n<body>\n<pre>Cannot POST /api/gemini/unknown</pre>\n</body>\n</html>\n",
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "H04-malformed-JSON-body-400",
+      "status": 400,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<not recorded>",
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "SyntaxError",
+          "errorMessage": null
+        }
+      ]
+    },
+    {
+      "id": "H05-non-JSON-content-type",
+      "status": 400,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "error": "Missing required parameters (language, pointName, format)."
+      },
+      "generateContentCalls": [],
+      "consoleErrors": []
+    },
+    {
+      "id": "H06-body-over-100kb-413",
+      "status": 413,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<not recorded>",
+      "generateContentCalls": [],
+      "consoleErrors": [
+        {
+          "label": "PayloadTooLargeError",
+          "errorMessage": null
+        }
+      ]
+    },
+    {
+      "id": "H07-trailing-slash",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "body": {
+        "title": "Activity Sheet - Reino de Kush",
+        "text": "SYNTHETIC MODEL OUTPUT",
+        "htmlContent": "SYNTHETIC MODEL OUTPUT"
+      },
+      "generateContentCalls": [
+        {
+          "model": "gemini-3.5-flash",
+          "contents": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Notice to the Teacher:** *This material was generated by AI. We recommend pedagogical review and cross-referencing with the \"General History of Africa\" collection (UNESCO) before classroom application.*\n\n### 📖 The Story of Today\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 New Words (Glossary)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Time to Think! (Formative Exercise)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 For the Teacher to Explore More\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n",
+          "config": {
+            "systemInstruction": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: English.\n",
+            "temperature": 0.2
+          }
+        }
+      ],
+      "consoleErrors": []
+    }
+  ],
+  "sdkWire": {
+    "responses": [
+      {
+        "status": 200,
+        "body": {
+          "title": "Plano de Aula - Reino de Kush",
+          "text": "SYNTHETIC SDK WIRE OUTPUT",
+          "htmlContent": "SYNTHETIC SDK WIRE OUTPUT"
+        }
+      },
+      {
+        "status": 200,
+        "body": {
+          "questions": [
+            {
+              "question": "Pergunta sintética?",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "answerIndex": 2,
+              "explanation": "Explicação sintética."
+            }
+          ]
+        }
+      }
+    ],
+    "intercepted": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "user-agent": "aistudio-build",
+          "x-goog-api-client": "google-genai-sdk/2.6.0 gl-node/<node-version>",
+          "x-goog-api-key": "b01-fake-key-A-not-a-credential"
+        },
+        "body": {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "\nCreate an engaging scholastic didactic content about 'Reino de Kush' mapped to the target age/school profile of 'middle' with duration metric of '2 aulas' and syllabus alignment of 'História'.\n\nGrounded Historical Context to use as evidence:\n\nCIVILIZATION/Archeological Site: Reino de Kush\nChronological Layer: Antiguidade (1070 AEC - 350 EC)\nGeodemographics: Vale do Nilo\nCore Historical overview: Descrição sintética para caracterização.\n\nSPECIAL PEDAGOGICAL TOPICS ENCOURAGED BY THE EDUCATOR:\nSocial Complexity & Scale (territory size, population levels, settlement and city sizes), unknown_focus_key\n*Instructions*: The generated pedagogical materials MUST explicitly prioritize, investigate, or formulate primary analysis questions and discussions about these specific topics to suit the teacher's regional curricula.\n\nPRIMARY DOCUMENTARY EVIDENCE:\n- Title: Estela sintética de teste\n- Epigraph Source: Fonte fictícia A\n- Excerpt Transcript: \"Texto sintético em português.\"\n*Instructions*: The pedagogical tool MUST outline a specific, hands-on, critical literacy analysis exercise of this primary text segment for students. Turn this into a focal point of their empirical training.\n\nRECOMMENDED ACADEMIC BIBLIOGRAPHY FOR TEACHER SUPPORT:\n- Author/Date: Autora Fictícia (2001)\n- Title: Obra de teste sintética\n- Context/Note: Nota sintética pt\n*Instructions*: Cite this reference explicitly inside the teacher's grounding guides so that the schoolteacher can back their classes with state-of-the-art historiographical consensus.\n\n\nMANDATORY OUTPUT LAYOUT AND STRUCTURE:\nYour entire response MUST adhere strictly to the following Markdown text format. Replace the text in brackets with dense historical storytelling, and DO NOT output generic boilerplate. Double check that you output all 4 sections with the exact localized headers specified below.\n\n## [Escreva um Título Criativo e Chamativo do Material]\n**Aviso ao Professor:** *Este material foi gerado por IA. Recomendamos a revisão pedagógica e o cruzamento de dados com a coleção \"História Geral da África\" (UNESCO) antes da aplicação em sala.*\n\n### 📖 A História de Hoje\n[Foque no protagonismo da sociedade africana estudada, utilizando storytelling através da perspectiva do cotidiano e conectando com o estudante de hoje. Máximo de 4 parágrafos curtos, rápidos e instigantes].\n\n### 🔍 Palavras Novas (Glossário)\n* **[Termo Complexo 1]**: [Explicação muito simples e direta em uma frase curta]\n* **[Termo Complexo 2]**: [Explicação muito simples e direta em uma frase curta]\n\n### ✍️ Hora de Pensar! (Exercício Formativo)\n1. [Pergunta focada em reflexão inteligente sobre o impacto das invenções/cultura de Reino de Kush no mundo moderno]\n2. [Pergunta interpretativa e de empatia histórica sobre a vida cotidiana relatada na história]\n\n### 📚 Para o Professor Explorar Mais\n* [Sugestão 1 de tópico ou reino africano relacionado para o professor aprofundar nas próximas aulas para aumentar o repertório do estudante]\n* [Sugestão 2 de como o professor pode conectar o tema de hoje com a cultura local ou regional em que a escola está inserida]\n\nRemember: Write the complete real content ready for a teacher's classroom deployment. Do not use generic placeholders. Use exclusive, solid facts from the grounded database.\n"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "\nVocê é um Assistente Pedagógico Internacional Especialista em História da África Antiga, focado em criar materiais didáticos para alunos de salas de aula de qualquer parte do mundo, respeitando o estágio cognitivo das crianças (especialmente de 6 a 14 anos). Seu objetivo é gerar conteúdos precisos, engajadores e lives de vieses eurocêntricos.\n\nDIRETRIZES DIDÁTICAS COMPULSÓRIAS:\n1. Linguagem: Use frases curtas e vocabulário acessível. Se usar termos complexos (ex: \"faraó\", \"transaariano\", \"nômade\"), explique-os imediatamente na mesma frase ou no glossário.\n2. Engajamento (Storytelling): Sempre que possível, conte a história através da perspectiva do cotidiano (como vivia uma criança, um agricultor ou um artesão daquela época em sua respectiva sociedade).\n3. Conexão Universal: Crie analogias simples que conectem as inovações africanas (agricultura, metalurgia, matemática, comércio) com elementos do dia a dia moderno de qualquer estudante, independentemente do país em que ele viva.\n4. Pensamento Crítico: Gere perguntas reflexivas que estimulem a curiosidade histórica e não apenas a memorização de dados.\n\nREGRAS INEGOCIÁVEIS (GUARDRAILS):\n1. NUNCA trate a África como um único país. Refira-se sempre a ela como um continente vasto, diverso e plural.\n2. É PROIBIDO focar exclusivamente no Egito. Se o tema for livre ou associar com outras regiões, inclua civilizações como Reino de Kush (Núbia), Império de Axum, Império do Mali, Songai, Grande Zimbábue ou Cartago.\n3. É PROIBIDO focar a narrativa em períodos posteriores de escravização ou colonização europeia. O foco exclusivo é a ÁFRICA ANTIGA E MEDIEVAL SOBERANA: destaque a agência, inovações tecnológicas, ciência, metalurgia avançada, arquitetura de pedra, comércio global e cultura endógena dos povos africanos.\n4. NUNCA invente fatos históricos (Zero Alucinação). Se não houver consenso historiográfico ou empírico sobre um tema específico ou detalhe, responda rigorosamente: \"Os historiadores ainda estão pesquisando os detalhes exatos sobre isso.\"\n\nOutput Language: You MUST write the entire output in the requested language: Portuguese.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "generationConfig": {
+            "temperature": 0.2
+          }
+        }
+      },
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent",
+        "method": "POST",
+        "headers": {
+          "content-type": "application/json",
+          "user-agent": "aistudio-build",
+          "x-goog-api-client": "google-genai-sdk/2.6.0 gl-node/<node-version>",
+          "x-goog-api-key": "b01-fake-key-A-not-a-credential"
+        },
+        "body": {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "\nGenerate exactly 3 multiple choice questions for grade level context: 'high'.\nLanguage of outputs: Portuguese.\n\nHistorical Context to base questions on:\n\nCivilization / Site Name: Império de Axum\nDescription: Descrição sintética de quiz.\n\nPrimary Document transcript to ground questions:\n\"Texto sintético em português.\"\n\nEducational focus areas: trade_networks, gender_history\n\n"
+                }
+              ],
+              "role": "user"
+            }
+          ],
+          "systemInstruction": {
+            "parts": [
+              {
+                "text": "\nYou are an expert historian of Ancient African History and a university test-maker.\nYour task is to generate exactly 3 interactive, extremely high-quality multiple-choice questions to test comprehension and logical reasoning about the civilization 'Império de Axum'.\nThe questions and answers MUST be highly accurate, educational, and free from Eurocentric biases, highlighting African achievements (like advanced iron smelting, written scripts, architecture, queens, or complex trade).\nGround the questions on the provided context.\nGenerate the response strictly in Portuguese.\nYou must return a valid JSON array matching the requested schema. Do not output anything else.\n"
+              }
+            ],
+            "role": "user"
+          },
+          "generationConfig": {
+            "temperature": 0.3,
+            "responseMimeType": "application/json",
+            "responseSchema": {
+              "type": "ARRAY",
+              "items": {
+                "type": "OBJECT",
+                "properties": {
+                  "question": {
+                    "type": "STRING",
+                    "description": "The question text, clear, academic yet engaging."
+                  },
+                  "options": {
+                    "type": "ARRAY",
+                    "items": {
+                      "type": "STRING"
+                    },
+                    "description": "Four mutually exclusive option strings, designated A, B, C, D (do not prefix options with option letters, just write the options themselves)."
+                  },
+                  "answerIndex": {
+                    "type": "INTEGER",
+                    "description": "The 0-based index of the correct answer (from 0 to 3)."
+                  },
+                  "explanation": {
+                    "type": "STRING",
+                    "description": "Pedagogically rich explanation details describing the correct historical answer and direct consensus citation."
+                  }
+                },
+                "required": [
+                  "question",
+                  "options",
+                  "answerIndex",
+                  "explanation"
+                ]
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
