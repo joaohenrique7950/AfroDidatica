@@ -319,7 +319,7 @@ const INVALID_PEDAGOGY: [string, unknown][] = [
   ['client-chosen model', validPedagogy({ model: 'gemini-ultra' })],
   ['client-chosen temperature', validPedagogy({ temperature: 2 })],
   ['client-chosen config', validPedagogy({ config: { tools: [{ googleSearch: {} }] } })],
-  ['prototype pollution key', JSON.parse(JSON.stringify(validPedagogy()).replace('{', '{"__proto__":{"polluted":true},'))]
+  ['prototype pollution key', JSON.parse(JSON.stringify(validPedagogy()).replace(/^\{/, '{"__proto__":{"polluted":true},'))]
 ];
 
 const INVALID_QUIZ: [string, unknown][] = [
