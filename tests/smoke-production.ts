@@ -276,7 +276,7 @@ async function runSmokeTest(): Promise<void> {
       throw new Error(`Expected POST /api/gemini/generate-pedagogy to return 400, got ${pedagogyRes.status}`);
     }
     const pedagogyJson = (await pedagogyRes.json()) as { error?: string };
-    const expectedPedagogyError = 'Missing required parameters (language, pointName, format).';
+    const expectedPedagogyError = 'Missing required parameters (language, pointId, format, duration, gradeLevel).';
     if (pedagogyJson.error !== expectedPedagogyError) {
       throw new Error(
         `Expected pedagogy validation error "${expectedPedagogyError}", received "${pedagogyJson.error}"`
@@ -295,7 +295,7 @@ async function runSmokeTest(): Promise<void> {
       throw new Error(`Expected POST /api/gemini/generate-quiz to return 400, got ${quizRes.status}`);
     }
     const quizJson = (await quizRes.json()) as { error?: string };
-    const expectedQuizError = 'Missing required parameters (language, pointName).';
+    const expectedQuizError = 'Missing required parameters (language, pointId, gradeLevel).';
     if (quizJson.error !== expectedQuizError) {
       throw new Error(`Expected quiz validation error "${expectedQuizError}", received "${quizJson.error}"`);
     }
@@ -306,7 +306,13 @@ async function runSmokeTest(): Promise<void> {
     const invalidLangRes = await fetch(`${baseUrl}/api/gemini/generate-pedagogy`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ language: 'invalid-lang-code', pointName: 'Kush', format: 'activity' })
+      body: JSON.stringify({
+        language: 'invalid-lang-code',
+        pointId: 'kush_meroe',
+        format: 'activity',
+        duration: { value: 50, unit: 'minutes' },
+        gradeLevel: 'middle'
+      })
     });
     if (invalidLangRes.status !== 400) {
       throw new Error(`Expected 400 for invalid language code, got ${invalidLangRes.status}`);
@@ -316,6 +322,20 @@ async function runSmokeTest(): Promise<void> {
       throw new Error(`Expected "Invalid language code.", received "${invalidLangJson.error}"`);
     }
     console.log('[SMOKE] PASS: Invalid language code rejected with 400 Bad Request');
+
+    // 6. Unknown API paths answer a JSON 404 instead of the SPA page; SPA routes still serve index.html
+    console.log('[SMOKE] Verifying JSON 404 for unknown /api paths and SPA fallback for client routes...');
+    const unknownApiRes = await fetch(`${baseUrl}/api/does-not-exist`);
+    const unknownApiType = unknownApiRes.headers.get('content-type') || '';
+    if (unknownApiRes.status !== 404 || !unknownApiType.includes('application/json')) {
+      throw new Error(`Expected JSON 404 for unknown /api path, got ${unknownApiRes.status} (${unknownApiType})`);
+    }
+    const spaRes = await fetch(`${baseUrl}/some/client/route`);
+    const spaBody = await spaRes.text();
+    if (spaRes.status !== 200 || !spaBody.includes('<div id="root">')) {
+      throw new Error(`Expected SPA fallback HTML for a client route, got ${spaRes.status}`);
+    }
+    console.log('[SMOKE] PASS: /api 404 is JSON; client routes receive index.html');
 
     console.log('[SMOKE] All production HTTP smoke assertions PASSED.');
   } finally {

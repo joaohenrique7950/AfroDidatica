@@ -1,45 +1,13 @@
 import type { Express } from 'express';
 import { generateQuiz } from '../services/quiz.service';
-import { isValidLanguageCode } from '../utils/language';
+import { parseQuizRequest } from '../validation/requests';
+import { registerGenerationEndpoint, type GenerationRouteDeps } from './generation';
 
-// Registered directly on the app (see pedagogy.routes.ts).
-export function registerQuizRoutes(app: Express): void {
-  // REST Endpoint: Server-side quiz generator using JSON schema
-  app.post('/api/gemini/generate-quiz', async (req, res) => {
-    try {
-      const {
-        language,
-        pointName,
-        description,
-        selectedDoc,
-        gradeLevel,
-        onboardingFocus
-      } = req.body;
+export const QUIZ_PATH = '/api/gemini/generate-quiz';
 
-      if (!language || !pointName) {
-        res.status(400).json({ error: "Missing required parameters (language, pointName)." });
-        return;
-      }
-
-      if (!isValidLanguageCode(language)) {
-        res.status(400).json({ error: "Invalid language code." });
-        return;
-      }
-
-      const result = await generateQuiz({
-        language,
-        pointName,
-        description,
-        selectedDoc,
-        gradeLevel,
-        onboardingFocus
-      });
-
-      res.json(result);
-
-    } catch (err: any) {
-      console.error("Gemini Quiz Generation Error:", err);
-      res.status(500).json({ error: err.message || "Failed to generate dynamic quiz." });
-    }
-  });
+// REST Endpoint: Server-side quiz generator using JSON schema.
+// Request contract: validation/requests.ts (quizRequestSchema); response contract:
+// validation/quiz-response.ts.
+export function registerQuizRoutes(app: Express, deps: GenerationRouteDeps): void {
+  registerGenerationEndpoint(app, QUIZ_PATH, deps, parseQuizRequest, generateQuiz);
 }

@@ -1,57 +1,81 @@
-import { GEMINI_MODEL, getGeminiClient } from './gemini.service';
-import { buildPedagogyPrompt, type PedagogyPromptInput } from '../prompts/pedagogy.prompt';
+import { GEMINI_MODEL, callModel, getGeminiClient } from './gemini.service';
+import { resolveContext } from './context.service';
+import { buildPedagogyPrompt, pedagogyTitle } from '../prompts/pedagogy.prompt';
+import { buildDataBlock, pointDisplayName } from '../prompts/context';
 import { languageNameFor } from '../utils/language';
-
-export interface PedagogyRequest extends Omit<PedagogyPromptInput, 'languageName'> {
-  format: any;
-}
+import { ApiError, PUBLIC_MESSAGES } from '../http/errors';
+import { runGeneration, type GenerationBudget, type GenerationGate } from '../http/guards';
+import type { ServerLimits } from '../config';
+import type { PedagogyRequest } from '../validation/requests';
 
 export interface PedagogyResult {
   title: string;
+  /** Markdown text written by the model. Untrusted: clients must render it as text. */
   text: string;
+  /** Same Markdown text, kept under its historical name for the frontend. It is not HTML. */
   htmlContent: string;
 }
 
-// Server-side grounded Gemini generation of pedagogical material.
-// Expects a request already validated by the route (language code and required fields).
-export async function generatePedagogy(request: PedagogyRequest): Promise<PedagogyResult> {
-  const { language, pointName, format } = request;
-  const languageName = languageNameFor(language);
+export interface GenerationRuntime {
+  gate: GenerationGate;
+  budget: GenerationBudget;
+  limits: ServerLimits;
+}
 
-  // Initialize client lazily and securely. As in the PRE server, this happens before the
-  // prompt is built: a missing key is reported even if building the prompt would also fail.
-  const ai = getGeminiClient();
+/** Per-request context: the signal fires when the client disconnects before the response. */
+export interface GenerationRequestContext {
+  clientSignal?: AbortSignal;
+}
 
-  const { systemInstruction, prompt } = buildPedagogyPrompt({ ...request, languageName });
+// Server-side grounded Gemini generation of pedagogical material, for a validated request.
+export async function generatePedagogy(request: PedagogyRequest, runtime: GenerationRuntime, context: GenerationRequestContext = {}): Promise<PedagogyResult> {
+  const selection = resolveContext(request);
+  const languageName = languageNameFor(request.language);
 
-  // Query Gemini 3.5 Flash server-side
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: prompt,
-    config: {
-      systemInstruction,
-      temperature: 0.2, // low temperature for robust, structured, non-hallucinated pedagogical content
-    }
+  const { systemInstruction, prompt } = buildPedagogyPrompt({
+    language: request.language,
+    languageName,
+    format: request.format,
+    gradeLevel: request.gradeLevel,
+    duration: request.duration,
+    dataBlock: buildDataBlock(selection),
+    hasDocument: selection.document !== undefined,
+    hasBibliography: selection.bibliography !== undefined,
+    hasFocusTopics: (selection.focusTopics?.length ?? 0) > 0,
+    hasCurriculumNote: (selection.curriculumNote?.trim() ?? '') !== ''
   });
 
-  const aiTextOutput = response.text;
-  if (!aiTextOutput) {
-    throw new Error("Received an empty response from Gemini model.");
+  // Missing credentials are reported before admission: no slot or budget unit is taken.
+  const ai = getGeminiClient();
+
+  // callModel accepts only a complete generation (finishReason STOP); see gemini.service.ts.
+  const aiTextOutput = await runGeneration(
+    { gate: runtime.gate, budget: runtime.budget, timeoutMs: runtime.limits.generationTimeoutMs, clientSignal: context.clientSignal },
+    (abortSignal) =>
+      callModel(ai, {
+        model: GEMINI_MODEL,
+        contents: prompt,
+        config: {
+          systemInstruction,
+          temperature: 0.2, // low temperature for robust, structured, non-hallucinated pedagogical content
+          maxOutputTokens: runtime.limits.pedagogyMaxOutputTokens,
+          abortSignal
+        }
+      })
+  );
+
+  if (aiTextOutput.trim() === '') {
+    throw new ApiError(502, 'invalid_provider_response', PUBLIC_MESSAGES.invalidProviderResponse, { logReason: 'empty_output' });
+  }
+  if (aiTextOutput.length > runtime.limits.pedagogyMaxResponseChars) {
+    throw new ApiError(502, 'invalid_provider_response', PUBLIC_MESSAGES.invalidProviderResponse, { logReason: 'output_too_long' });
   }
 
-  // Formulate a clean title based on generation configuration
-  const titleLanguageMap: Record<string, string> = {
-    pt: `${format === 'lesson_plan' ? 'Plano de Aula' : format === 'activity' ? 'Atividade' : 'Sequência Didática'} - ${pointName}`,
-    en: `${format === 'lesson_plan' ? 'Lesson Plan' : format === 'activity' ? 'Activity Sheet' : 'Didactic Sequence'} - ${pointName}`,
-    fr: `${format === 'lesson_plan' ? 'Fiche de Cours' : format === 'activity' ? 'Feuille d\'activités' : 'Séquence Didactique'} - ${pointName}`,
-    es: `${format === 'lesson_plan' ? 'Plan de Clase' : format === 'activity' ? 'Ficha de Actividades' : 'Secuencia Didáctica'} - ${pointName}`
-  };
-
-  const parsedTitle = titleLanguageMap[language] || `${format} - ${pointName}`;
+  const title = pedagogyTitle(request.language, selection.sourceLanguage, request.format, pointDisplayName(selection.entry, selection.sourceLanguage));
 
   return {
-    title: parsedTitle,
+    title,
     text: aiTextOutput,
-    htmlContent: aiTextOutput // keep compatible to display markdown in frontend
+    htmlContent: aiTextOutput
   };
 }

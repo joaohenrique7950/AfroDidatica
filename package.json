@@ -9,7 +9,7 @@
     "start": "node dist/server.cjs",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test:unit": "node --import tsx --test \"tests/checksums.test.ts\" \"tests/data-invariants.test.ts\" \"tests/api-contracts.test.ts\" \"tests/client-state.test.ts\" \"tests/map-transforms.test.ts\" \"tests/timeline-data.test.ts\" \"tests/gemini-characterization.test.ts\" \"tests/server-startup-config.test.ts\"",
+    "test:unit": "node --import tsx --test \"tests/checksums.test.ts\" \"tests/data-invariants.test.ts\" \"tests/api-contracts.test.ts\" \"tests/client-state.test.ts\" \"tests/map-transforms.test.ts\" \"tests/timeline-data.test.ts\" \"tests/gemini-characterization.test.ts\" \"tests/server-startup-config.test.ts\" \"tests/security-backend.test.ts\" \"tests/security-remediation.test.ts\"",
     "test:build": "node --import tsx --test \"tests/build-artifacts.test.ts\"",
     "test:smoke": "node --import tsx tests/smoke-production.ts",
     "test": "node --import tsx --test \"tests/**/*.test.ts\""
@@ -21,12 +21,14 @@
     "d3": "^7.9.0",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "express-rate-limit": "8.7.5",
     "jspdf": "^4.2.1",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "xlsx": "^0.18.5"
+    "xlsx": "^0.18.5",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/d3": "^7.4.3",

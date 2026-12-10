@@ -3,6 +3,8 @@ import { GeneratedPedagogy, Language } from '../types';
 import { translations } from '../utils/translations';
 import { FileText, Download, Printer, Trash2, FolderOpen, AlertCircle } from 'lucide-react';
 import { generatePedagogyPDF } from '../utils/pdfGenerator';
+import { buildPrintHtml } from '../utils/printTemplate';
+import { aiMaterialNotice, markdownWithNotice, plainTextWithNotice } from '../utils/aiNotice';
 
 interface ExportPanelProps {
   language: Language;
@@ -34,14 +36,22 @@ export default function ExportPanel({
   };
 
   const handleDownloadMarkdown = (resource: GeneratedPedagogy) => {
-    const markdownContent = `# ${resource.title}\n\n*Format: ${t[resource.format]}*\n*History focus: ${resource.pointName}*\n*Created on: ${resource.createdAt}*\n*Language: ${resource.language.toUpperCase()}*\n\n---\n\n${resource.content}`;
+    const markdownContent = markdownWithNotice(
+      `# ${resource.title}\n\n*Format: ${t[resource.format]}*\n*History focus: ${resource.pointName}*\n*Created on: ${resource.createdAt}*\n*Language: ${resource.language.toUpperCase()}*`,
+      resource.content,
+      language
+    );
     
     const safeTitle = resource.title.toLowerCase().replace(/[^a-z0-9]+/g, '_');
     downloadTextFile(markdownContent, `ancient_africa_${safeTitle}.md`, 'text/markdown;charset=utf-8');
   };
 
   const handleDownloadTxt = (resource: GeneratedPedagogy) => {
-    const plainTextContent = `${resource.title}\n\nFormat: ${t[resource.format]}\nHistory focus: ${resource.pointName}\nCreated on: ${resource.createdAt}\nLanguage: ${resource.language.toUpperCase()}\n\n---------------------------------------\n\n${resource.content}`;
+    const plainTextContent = plainTextWithNotice(
+      `${resource.title}\n\nFormat: ${t[resource.format]}\nHistory focus: ${resource.pointName}\nCreated on: ${resource.createdAt}\nLanguage: ${resource.language.toUpperCase()}`,
+      resource.content,
+      language
+    );
     
     const safeTitle = resource.title.toLowerCase().replace(/[^a-z0-9]+/g, '_');
     downloadTextFile(plainTextContent, `ancient_africa_${safeTitle}.txt`, 'text/plain;charset=utf-8');
@@ -60,124 +70,7 @@ export default function ExportPanel({
       return;
     }
 
-    printWindow.document.write(`
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <title>${resource.title}</title>
-          <style>
-            @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
-            body {
-              font-family: 'Inter', sans-serif;
-              line-height: 1.6;
-              color: #211a14;
-              margin: 50px;
-              max-width: 820px;
-              font-size: 13.5px;
-              background-color: #fdfdfa;
-            }
-            .header {
-              border-bottom: 2px solid #7a2c22;
-              padding-bottom: 15px;
-              margin-bottom: 30px;
-            }
-            .meta-grid {
-              display: grid;
-              grid-template-columns: 1fr 1fr;
-              gap: 12px;
-              font-size: 11px;
-              text-transform: uppercase;
-              font-weight: 600;
-              color: #5c544d;
-              letter-spacing: 0.5px;
-              background-color: #faf8f3;
-              padding: 12px 16px;
-              border-radius: 4px;
-              border: 1px solid #e5dfd5;
-              margin-top: 15px;
-            }
-            h1 {
-              font-family: 'Cormorant Garamond', serif;
-              font-size: 28px;
-              color: #7a2c22;
-              margin: 0;
-              line-height: 1.25;
-              font-weight: 700;
-            }
-            h2, h3, h4 {
-              font-family: 'Cormorant Garamond', serif;
-              color: #7a2c22;
-              margin-top: 25px;
-              font-weight: 700;
-            }
-            h2 {
-              font-size: 21px;
-              border-bottom: 1px dashed #d5cebf;
-              padding-bottom: 4px;
-            }
-            h3 {
-              font-size: 16px;
-            }
-            p {
-              margin-top: 8px;
-              margin-bottom: 12px;
-              text-align: justify;
-            }
-            ul, ol {
-              padding-left: 20px;
-              margin-bottom: 15px;
-            }
-            li {
-              margin-bottom: 5px;
-            }
-            .content {
-              font-family: 'Cormorant Garamond', serif;
-              font-size: 16px;
-              line-height: 1.6;
-              color: #2c231e;
-            }
-            .footer {
-              margin-top: 60px;
-              padding-top: 15px;
-              border-top: 1px solid #e5dfd5;
-              font-size: 10px;
-              color: #8c8273;
-              text-align: center;
-              font-family: 'Inter', sans-serif;
-              text-transform: uppercase;
-              letter-spacing: 1px;
-            }
-            @media print {
-              body { margin: 30px; background-color: #fff; }
-              .no-print { display: none; }
-            }
-          </style>
-        </head>
-        <body>
-          <div class="header">
-            <h1>${resource.title}</h1>
-            <div class="meta-grid">
-              <div>📍 Sítio / Civilização: ${resource.pointName}</div>
-              <div>📚 Formato: ${t[resource.format]}</div>
-              <div>📅 Criado em: ${resource.createdAt}</div>
-              <div>🌍 Tradução: ${resource.language.toUpperCase()}</div>
-            </div>
-          </div>
-          
-          <div class="content" style="white-space: pre-wrap;">${resource.content}</div>
-          
-          <div class="footer">
-            África Antiga: Portal Pedagógico • Base de Dados Polaris2026 Alinhada ao Seshat
-          </div>
-          
-          <script>
-            window.onload = function() {
-              window.print();
-            };
-          </script>
-        </body>
-      </html>
-    `);
+    printWindow.document.write(buildPrintHtml(resource, t[resource.format]));
     printWindow.document.close();
   };
 
@@ -248,6 +141,10 @@ export default function ExportPanel({
                   ({activeResource.pointName})
                 </span>
               </div>
+
+              <p id="export-ai-notice" role="note" className="text-[10px] leading-snug text-[#8c6731] bg-amber-50/60 border border-[#ebdcc5] rounded px-2 py-1.5">
+                {aiMaterialNotice(language)}
+              </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {/* Download Direct PDF */}
