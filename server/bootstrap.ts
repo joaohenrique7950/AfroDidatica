@@ -1,7 +1,8 @@
 import express from 'express';
 import path from 'path';
 import { PORT } from './config';
-import { app } from './app';
+import { app, serverLimits } from './app';
+import { createStaticLimiters, listStaticAssets } from './http/guards';
 
 // Serve compiled assets or boot Vite as dev middleware
 export async function setupServer() {
@@ -15,7 +16,15 @@ export async function setupServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = process.env.DIST_PATH || path.resolve(process.cwd(), 'dist');
+    // Per-client limits on every path that reads from the build directory, mounted before
+    // express.static: index.html (`/`, `/index.html` and the SPA fallback below) has its own
+    // limit, built assets a separate and larger one. Each request is counted once. /api
+    // paths never get here (they end at the API 404 in app.ts).
+    const staticLimiters = createStaticLimiters(serverLimits, listStaticAssets(distPath));
+    app.use(staticLimiters.documents);
+    app.use(staticLimiters.assets);
     app.use(express.static(distPath));
+    // SPA fallback: every other GET path reads index.html from disk (counted above).
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });

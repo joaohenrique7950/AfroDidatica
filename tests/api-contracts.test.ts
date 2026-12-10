@@ -1,30 +1,23 @@
 process.env.NODE_ENV = 'test';
 import test from 'node:test';
 import assert from 'node:assert';
-import { app, __setAiClientForTesting } from '../server';
-import type { Server } from 'node:http';
+import { __setAiClientForTesting } from '../server';
+import { apiResponse, startApp, validPedagogy, validQuiz, VALID_QUESTIONS, type RunningApp } from './fixtures/security.harness';
 
-let server: Server;
+// HTTP contracts of the generation endpoints (request validation, error shape, success
+// shape). Runs on a local test instance with explicit test limits.
+
+let running: RunningApp;
 let baseUrl: string;
 
 test.before(async () => {
-  // Listen on ephemeral port (0) so tests never collide with port 3000
-  await new Promise<void>((resolve) => {
-    server = app.listen(0, '127.0.0.1', () => {
-      const address = server.address();
-      if (address && typeof address === 'object') {
-        baseUrl = `http://127.0.0.1:${address.port}`;
-      }
-      resolve();
-    });
-  });
+  running = await startApp();
+  baseUrl = running.baseUrl;
 });
 
 test.after(async () => {
   __setAiClientForTesting(null);
-  await new Promise<void>((resolve, reject) => {
-    server.close((err) => (err ? reject(err) : resolve()));
-  });
+  await running.close();
 });
 
 test('HTTP API Contracts for Gemini Endpoints', async (t) => {
@@ -35,23 +28,21 @@ test('HTTP API Contracts for Gemini Endpoints', async (t) => {
       body: JSON.stringify({})
     });
     assert.strictEqual(res.status, 400);
-    const body = (await res.json()) as { error?: string };
-    assert.strictEqual(body.error, 'Missing required parameters (language, pointName, format).');
+    const body = (await res.json()) as { error?: string; code?: string };
+    assert.strictEqual(body.error, 'Missing required parameters (language, pointId, format, duration, gradeLevel).');
+    assert.strictEqual(body.code, 'missing_parameters');
   });
 
   await t.test('POST /api/gemini/generate-pedagogy returns 400 on invalid language code', async () => {
     const res = await fetch(`${baseUrl}/api/gemini/generate-pedagogy`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        language: 'invalid_code!!!',
-        pointName: 'Mali Empire',
-        format: 'lesson_plan'
-      })
+      body: JSON.stringify(validPedagogy({ language: 'invalid_code!!!' }))
     });
     assert.strictEqual(res.status, 400);
-    const body = (await res.json()) as { error?: string };
+    const body = (await res.json()) as { error?: string; code?: string };
     assert.strictEqual(body.error, 'Invalid language code.');
+    assert.strictEqual(body.code, 'invalid_language');
   });
 
   await t.test('POST /api/gemini/generate-quiz returns 400 when missing required parameters', async () => {
@@ -62,29 +53,27 @@ test('HTTP API Contracts for Gemini Endpoints', async (t) => {
     });
     assert.strictEqual(res.status, 400);
     const body = (await res.json()) as { error?: string };
-    assert.strictEqual(body.error, 'Missing required parameters (language, pointName).');
+    assert.strictEqual(body.error, 'Missing required parameters (language, pointId, gradeLevel).');
   });
 
   await t.test('POST /api/gemini/generate-quiz returns 400 on invalid language code', async () => {
     const res = await fetch(`${baseUrl}/api/gemini/generate-quiz`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        language: '999',
-        pointName: 'Mali Empire'
-      })
+      body: JSON.stringify(validQuiz({ language: '999' }))
     });
     assert.strictEqual(res.status, 400);
     const body = (await res.json()) as { error?: string };
     assert.strictEqual(body.error, 'Invalid language code.');
   });
 
-  await t.test('GET /api/gemini/generate-pedagogy returns 404 (method not allowed)', async () => {
+  await t.test('GET /api/gemini/generate-pedagogy returns a JSON 404', async () => {
     const res = await fetch(`${baseUrl}/api/gemini/generate-pedagogy`, { method: 'GET' });
     assert.strictEqual(res.status, 404);
+    assert.deepStrictEqual(await res.json(), { error: 'Not found.', code: 'not_found' });
   });
 
-  await t.test('POST /api/gemini/generate-pedagogy handles missing API key cleanly', async () => {
+  await t.test('POST /api/gemini/generate-pedagogy handles missing API key cleanly (503, no variable name)', async () => {
     __setAiClientForTesting(null);
     const originalKey = process.env.GEMINI_API_KEY;
     delete process.env.GEMINI_API_KEY;
@@ -92,15 +81,12 @@ test('HTTP API Contracts for Gemini Endpoints', async (t) => {
       const res = await fetch(`${baseUrl}/api/gemini/generate-pedagogy`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          language: 'pt',
-          pointName: 'Reino de Kush',
-          format: 'lesson_plan'
-        })
+        body: JSON.stringify(validPedagogy())
       });
-      assert.strictEqual(res.status, 500);
-      const body = (await res.json()) as { error?: string };
-      assert.ok(body.error && body.error.includes('GEMINI_API_KEY'));
+      assert.strictEqual(res.status, 503);
+      const body = (await res.json()) as { error?: string; code?: string };
+      assert.strictEqual(body.code, 'generation_unavailable');
+      assert.ok(body.error && !body.error.includes('GEMINI_API_KEY'));
     } finally {
       if (originalKey) {
         process.env.GEMINI_API_KEY = originalKey;
@@ -112,64 +98,55 @@ test('HTTP API Contracts for Gemini Endpoints', async (t) => {
     const mockOutput = '## Plano de Aula - Reino de Kush\n\nConteúdo didático estruturado.';
     __setAiClientForTesting({
       models: {
-        generateContent: async () => ({ text: mockOutput })
+        generateContent: async () => apiResponse(mockOutput)
       }
     });
 
     const res = await fetch(`${baseUrl}/api/gemini/generate-pedagogy`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        language: 'pt',
-        pointName: 'Reino de Kush',
-        format: 'lesson_plan',
-        eraLabel: 'Antiguidade',
-        regionLabel: 'Vale do Nilo',
-        period: '1070 AEC - 350 EC',
-        description: 'Reino africano soberano na Núbia',
-        gradeLevel: 'middle',
-        curriculum: 'História'
-      })
+      body: JSON.stringify(validPedagogy())
     });
 
     assert.strictEqual(res.status, 200);
     const body = (await res.json()) as { title?: string; text?: string; htmlContent?: string };
-    assert.ok(body.title && body.title.includes('Reino de Kush'));
+    assert.strictEqual(body.title, 'Plano de Aula - Reino de Cuxe (Kush / Méroe)');
     assert.strictEqual(body.text, mockOutput);
     assert.strictEqual(body.htmlContent, mockOutput);
   });
 
-  await t.test('POST /api/gemini/generate-quiz returns valid response contract with mock', async () => {
-    const mockQuestions = [
-      {
-        question: 'Qual era uma das principais inovações do Reino de Kush?',
-        options: ['Metalurgia do ferro', 'Pólvora', 'Construção em gelo', 'Moinhos a vapor'],
-        answerIndex: 0,
-        explanation: 'Kush foi um dos maiores centros de metalurgia e fundição de ferro da África Antiga.'
-      }
-    ];
-
+  await t.test('POST /api/gemini/generate-quiz returns the 3-question contract with mock', async () => {
     __setAiClientForTesting({
       models: {
-        generateContent: async () => ({ text: JSON.stringify(mockQuestions) })
+        generateContent: async () => apiResponse(JSON.stringify(VALID_QUESTIONS))
       }
     });
 
     const res = await fetch(`${baseUrl}/api/gemini/generate-quiz`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        language: 'pt',
-        pointName: 'Reino de Kush',
-        description: 'Reino soberano na Núbia',
-        gradeLevel: 'middle'
-      })
+      body: JSON.stringify(validQuiz())
     });
 
     assert.strictEqual(res.status, 200);
     const body = (await res.json()) as { questions?: any[] };
     assert.ok(Array.isArray(body.questions));
-    assert.strictEqual(body.questions.length, 1);
-    assert.strictEqual(body.questions[0].answerIndex, 0);
+    assert.strictEqual(body.questions.length, 3);
+    assert.deepStrictEqual(body.questions, VALID_QUESTIONS);
+  });
+
+  await t.test('POST /api/gemini/generate-quiz rejects a 1-question answer (formerly accepted)', async () => {
+    __setAiClientForTesting({
+      models: {
+        generateContent: async () => apiResponse(JSON.stringify(VALID_QUESTIONS.slice(0, 1)))
+      }
+    });
+    const res = await fetch(`${baseUrl}/api/gemini/generate-quiz`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(validQuiz())
+    });
+    assert.strictEqual(res.status, 502);
+    assert.strictEqual(((await res.json()) as { code?: string }).code, 'invalid_provider_response');
   });
 });

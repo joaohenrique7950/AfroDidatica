@@ -4,6 +4,8 @@ import { translations } from '../utils/translations';
 import { Sparkles, FileText, Check, ChevronRight, AlertCircle, Edit3, Save, Download, Globe } from 'lucide-react';
 import { generatePedagogyPDF } from '../utils/pdfGenerator';
 import { translateText, WORLD_LANGUAGES } from '../utils/translator';
+import { buildPedagogyPayload, defaultDurationFor } from '../utils/generationPayloads';
+import { aiMaterialNotice } from '../utils/aiNotice';
 
 interface PedagogyGeneratorProps {
   language: Language;
@@ -70,24 +72,21 @@ export default function PedagogyGenerator({
     }, 2800);
 
     try {
-      const payload = {
-        language: outputLanguage,
-        pointId: point.id,
-        pointName: point.name[language],
-        eraLabel: point.eraLabel[language],
-        regionLabel: point.regionLabel[language],
-        period: point.period[language],
-        description: point.description[language],
+      const payload = buildPedagogyPayload({
+        outputLanguage,
+        uiLanguage: language,
+        point,
         format,
-        duration: `${duration} ${format === 'didactic_sequence' ? t.lessons : t.minutes}`,
-        gradeLevel: gradeLevel,
-        curriculum: curriculum || translations[language].curriculumPlaceholder,
-        // Send selected documents values
-        selectedDoc: point.primaryDocuments?.find(d => d.id === selectedDocId) || null,
-        // Send selected bibliography
-        selectedBib: point.bibliography?.find((b, i) => `${b.author}_${i}` === selectedBibId) || null,
-        onboardingFocus: focusTopics
-      };
+        duration,
+        gradeLevel,
+        curriculum,
+        selectedDocId,
+        selectedBibId,
+        focusTopics
+      });
+      if (!payload) {
+        throw new Error(t.durationLabel);
+      }
 
       const response = await fetch('/api/gemini/generate-pedagogy', {
         method: 'POST',
@@ -98,7 +97,7 @@ export default function PedagogyGenerator({
       });
 
       if (!response.ok) {
-        const errorData = await response.json();
+        const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData.error || "Failed to generate tool from server.");
       }
 
@@ -239,7 +238,14 @@ export default function PedagogyGenerator({
               <select
                 id="select-peds-format"
                 value={format}
-                onChange={(e) => setFormat(e.target.value as PedagogicalFormat)}
+                onChange={(e) => {
+                  const next = e.target.value as PedagogicalFormat;
+                  // A sequence is measured in lessons, the other formats in minutes.
+                  if ((next === 'didactic_sequence') !== (format === 'didactic_sequence')) {
+                    setDuration(defaultDurationFor(next));
+                  }
+                  setFormat(next);
+                }}
                 className="bg-white border border-[#d5cebf] text-[#2c231e] text-[11.5px] rounded p-2.5 outline-none focus:border-[#7a2c22] transition-colors cursor-pointer"
               >
                 <option value="lesson_plan">{t.lesson_plan}</option>
@@ -395,6 +401,11 @@ export default function PedagogyGenerator({
                   </button>
                 </div>
               </div>
+
+              {/* Fixed notice added by the application (not part of the editable text). */}
+              <p id="ai-generated-notice" role="note" className="text-[10.5px] leading-snug text-[#8c6731] bg-amber-50/60 border border-[#ebdcc5] rounded px-2.5 py-1.5">
+                {aiMaterialNotice(language)}
+              </p>
 
               {isEditing ? (
                 <div className="flex flex-col gap-2">

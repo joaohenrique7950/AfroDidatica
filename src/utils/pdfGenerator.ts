@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { GeneratedPedagogy, Language } from '../types';
+import { aiMaterialNotice } from './aiNotice';
 
 interface TextSegment {
   text: string;
@@ -237,6 +238,17 @@ export function generatePedagogyPDF(resource: GeneratedPedagogy, gradeLevel: str
   }
 
   yCursor += (gradeLabel ? 32 : 27);
+
+  // Fixed AI notice (added by the application, not taken from the model's text), once.
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(9);
+  doc.setTextColor(grayColor[0], grayColor[1], grayColor[2]);
+  const noticeLines: string[] = doc.splitTextToSize(aiMaterialNotice(activeLang), printableWidth);
+  noticeLines.forEach((line: string) => {
+    doc.text(line, marginX, yCursor);
+    yCursor += 4.5;
+  });
+  yCursor += 3;
 
   // --- RENDERING BODY CONTENT ---
   // Let's divide content by lines and group into paragraphs

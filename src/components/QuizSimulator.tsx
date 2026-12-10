@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { HistoricalPoint, Language } from '../types';
 import { translations } from '../utils/translations';
 import { BrainCircuit, Trophy, CheckCircle2, XCircle, RotateCcw, AlertTriangle, ArrowRight, Sparkles } from 'lucide-react';
+import { buildQuizPayload } from '../utils/generationPayloads';
+import { aiQuizNotice } from '../utils/aiNotice';
 
 interface QuizQuestion {
   question: string;
@@ -20,6 +22,8 @@ interface QuizSimulatorProps {
 
 export default function QuizSimulator({ language, outputLanguage, point, onboardingFocus }: QuizSimulatorProps) {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
+  /** True when the questions on screen came from the AI endpoint (not the offline sets). */
+  const [questionsFromAi, setQuestionsFromAi] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [currentIdx, setCurrentIdx] = useState<number>(0);
@@ -273,6 +277,7 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
     const key = point.id;
     if (offlineQuizzes[key] && offlineQuizzes[key][language]) {
       setQuestions(offlineQuizzes[key][language]);
+      setQuestionsFromAi(false);
     } else {
       // Fallback procedural questions generated based on point details
       const procedural: QuizQuestion[] = [
@@ -315,6 +320,7 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
         }
       ];
       setQuestions(procedural);
+      setQuestionsFromAi(false);
     }
   }, [point, language]);
 
@@ -327,14 +333,7 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       const resp = await fetch('/api/gemini/generate-quiz', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          language: outputLanguage,
-          pointName: point.name[language] || point.name.pt,
-          description: point.description[language] || point.description.pt,
-          selectedDoc: point.primaryDocuments?.[0] || null,
-          gradeLevel: 'high',
-          onboardingFocus
-        })
+        body: JSON.stringify(buildQuizPayload({ outputLanguage, uiLanguage: language, point, onboardingFocus }))
       });
 
       if (!resp.ok) {
@@ -344,6 +343,7 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       const data = await resp.json();
       if (data.questions && Array.isArray(data.questions) && data.questions.length > 0) {
         setQuestions(data.questions);
+        setQuestionsFromAi(true);
         setCurrentIdx(0);
         setSelectedOpt(null);
         setIsAnswered(false);
@@ -441,6 +441,11 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       ) : (
         /* Quiz Gameplay */
         <div id="quiz-content-area">
+          {questionsFromAi && questions.length > 0 && (
+            <p id="ai-quiz-notice" role="note" className="mb-3 text-[10.5px] leading-snug text-[#8c6731] bg-amber-50/60 border border-[#ebdcc5] rounded px-2.5 py-1.5">
+              {aiQuizNotice(language)}
+            </p>
+          )}
           {quizFinished ? (
             /* Results Screen */
             <div className="p-6 bg-white border border-[#ebdcc5]/30 rounded-lg text-center space-y-4 shadow-3xs animate-fade-in">
