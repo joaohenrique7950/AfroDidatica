@@ -1,5 +1,9 @@
 
-<img width="600" height="130" alt="afrodidatica_logo_color_600px" src="https://github.com/user-attachments/assets/4f54f198-8162-487c-9916-e63037b02d16" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/brand/afrodidatica-logo-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/brand/afrodidatica-logo-light.png">
+  <img alt="AfroDidática" src="./docs/brand/afrodidatica-logo-light.png" width="600" height="130">
+</picture>
 
 
 # AfroDidática — Plataforma de Análise Histórica Georreferenciada e Inteligência Curricular. (Protótipo)
