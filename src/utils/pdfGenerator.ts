@@ -18,6 +18,91 @@ function parseTextSegments(text: string): TextSegment[] {
   }));
 }
 
+interface StyledText {
+  plain: string; // text without the '**' markers
+  bold: boolean[]; // style of each UTF-16 unit of plain
+}
+
+interface SourceRange {
+  start: number;
+  end: number;
+}
+
+function toStyledText(text: string): StyledText {
+  let plain = '';
+  const bold: boolean[] = [];
+  parseTextSegments(text).forEach((seg) => {
+    plain += seg.text;
+    for (let k = 0; k < seg.text.length; k++) bold.push(seg.isBold);
+  });
+  return { plain, bold };
+}
+
+/**
+ * Splits styled text into lines that fit maxWidth, measuring every piece with the font it will be
+ * drawn with. Each line is a [start, end) range of the source text, in increasing order: whitespace
+ * at a line break is consumed (not drawn), whitespace inside a line is kept, and a word wider than
+ * a whole line is broken inside without dropping any character.
+ */
+function wrapStyledText(
+  doc: jsPDF,
+  styled: StyledText,
+  family: string,
+  fontSize: number,
+  maxWidth: number
+): SourceRange[] {
+  const { plain, bold } = styled;
+  const width = (start: number, end: number): number => {
+    let total = 0;
+    let i = start;
+    while (i < end) {
+      let j = i + 1;
+      while (j < end && bold[j] === bold[i]) j++;
+      doc.setFont(family, bold[i] ? 'bold' : 'normal');
+      doc.setFontSize(fontSize);
+      total += doc.getTextWidth(plain.slice(i, j));
+      i = j;
+    }
+    return total;
+  };
+  const nextChar = (i: number): number => {
+    const code = plain.charCodeAt(i);
+    return code >= 0xd800 && code <= 0xdbff && i + 1 < plain.length ? i + 2 : i + 1;
+  };
+
+  const lines: SourceRange[] = [];
+  let lineStart = -1;
+  let lineEnd = -1;
+  const startLineWith = (wordStart: number, wordEnd: number) => {
+    let s = wordStart;
+    while (width(s, wordEnd) > maxWidth) {
+      let e = nextChar(s); // at least one character per line
+      while (e < wordEnd && width(s, nextChar(e)) <= maxWidth) e = nextChar(e);
+      lines.push({ start: s, end: e });
+      s = e;
+    }
+    lineStart = s;
+    lineEnd = wordEnd;
+  };
+
+  const wordRe = /\S+/g;
+  let match: RegExpExecArray | null;
+  while ((match = wordRe.exec(plain)) !== null) {
+    const wordStart = match.index;
+    const wordEnd = wordStart + match[0].length;
+    if (lineStart < 0) {
+      startLineWith(wordStart, wordEnd);
+    } else if (width(lineStart, wordEnd) <= maxWidth) {
+      lineEnd = wordEnd; // keeps the whitespace between words on the same line
+    } else {
+      lines.push({ start: lineStart, end: lineEnd });
+      startLineWith(wordStart, wordEnd);
+    }
+  }
+  if (lineStart >= 0) lines.push({ start: lineStart, end: lineEnd });
+  return lines.length > 0 ? lines : [{ start: 0, end: 0 }];
+}
+
 /**
  * Formats and generates a beautiful, high-quality PDF from a GeneratedPedagogy resource
  */
@@ -166,6 +251,26 @@ export function generatePedagogyPDF(resource: GeneratedPedagogy, gradeLevel: str
       return true;
     }
     return false;
+  };
+
+  /**
+   * Draws one wrapped line (a range of the source text) at yCursor, piece by piece, with the same
+   * fonts used to measure it in wrapStyledText.
+   */
+  const drawStyledLine = (styled: StyledText, range: SourceRange, family: string, fontSize: number, x: number) => {
+    let currentX = x;
+    let i = range.start;
+    while (i < range.end) {
+      let j = i + 1;
+      while (j < range.end && styled.bold[j] === styled.bold[i]) j++;
+      const pieceText = styled.plain.slice(i, j);
+      doc.setFont(family, styled.bold[i] ? 'bold' : 'normal');
+      doc.setFontSize(fontSize);
+      doc.setTextColor(textColor[0], textColor[1], textColor[2]);
+      doc.text(pieceText, currentX, yCursor);
+      currentX += doc.getTextWidth(pieceText);
+      i = j;
+    }
   };
 
   // --- RENDERING PAGE 1 HEADER ---
@@ -337,11 +442,9 @@ export function generatePedagogyPDF(resource: GeneratedPedagogy, gradeLevel: str
       const listIndentX = marginX + 6;
       const listTextWidth = printableWidth - 8;
       
-      // Split into wrapped lines
-      // Let's first strip bold markers temporarily to do wrapping or preserve them
-      const segments = parseTextSegments(cleanText);
-      const rawPlainString = segments.map(s => s.text).join('');
-      const wrappedLines = doc.splitTextToSize(rawPlainString, listTextWidth);
+      // Wrap with the list font, keeping each line tied to its range of the source text
+      const styled = toStyledText(cleanText);
+      const wrappedLines = wrapStyledText(doc, styled, 'helvetica', 10, listTextWidth);
 
       // Draw Bullet
       doc.setFont('helvetica', 'bold');
@@ -350,51 +453,11 @@ export function generatePedagogyPDF(resource: GeneratedPedagogy, gradeLevel: str
       doc.text(bulletChar, marginX + 1, yCursor);
 
       // Draw Multi-line List Content
-      let lineTextOffset = 0; // Current char offset analyzed
-      wrappedLines.forEach((wLine: string, lineIndex: number) => {
+      wrappedLines.forEach((range, lineIndex) => {
         if (lineIndex > 0) {
           checkPageBreak(6);
         }
-        
-        // Render this wrapped line with bold segments correctly preserving styles
-        let currentX = listIndentX;
-        let charCursorInLine = 0;
-        
-        // Find segments that hit this line
-        const lineLen = wLine.length;
-        let charsRendered = 0;
-        let cumulativeRef = 0;
-        
-        segments.forEach((seg) => {
-          const segStart = cumulativeRef;
-          const segEnd = cumulativeRef + seg.text.length;
-          cumulativeRef = segEnd;
-
-          // Check if this segment overlaps with the current line
-          const lineStartInRaw = lineTextOffset;
-          const lineEndInRaw = lineTextOffset + lineLen;
-
-          const overlapStart = Math.max(segStart, lineStartInRaw);
-          const overlapEnd = Math.min(segEnd, lineEndInRaw);
-
-          if (overlapStart < overlapEnd) {
-            // Cut segment piece for this line
-            const pieceStartIdx = overlapStart - segStart;
-            const pieceEndIdx = overlapEnd - segStart;
-            const pieceText = seg.text.substring(pieceStartIdx, pieceEndIdx);
-
-            doc.setFont('helvetica', seg.isBold ? 'bold' : 'normal');
-            doc.setFontSize(10);
-            doc.setTextColor(textColor[0], textColor[1], textColor[2]);
-            doc.text(pieceText, currentX, yCursor);
-            
-            // Advance X cursor
-            currentX += doc.getTextWidth(pieceText);
-            charsRendered += pieceText.length;
-          }
-        });
-        
-        lineTextOffset += lineLen;
+        drawStyledLine(styled, range, 'helvetica', 10, listIndentX);
         yCursor += 5.5;
       });
 
@@ -404,47 +467,15 @@ export function generatePedagogyPDF(resource: GeneratedPedagogy, gradeLevel: str
 
     // Regular Paragraph (not list or header)
     checkPageBreak(10);
-    const segments = parseTextSegments(line);
-    const rawPlainString = segments.map(s => s.text).join('');
-    const wrappedLines = doc.splitTextToSize(rawPlainString, printableWidth);
+    // We use times for standard textbook feel
+    const styled = toStyledText(line);
+    const wrappedLines = wrapStyledText(doc, styled, 'times', 11, printableWidth);
 
-    let lineTextOffset = 0;
-    wrappedLines.forEach((wLine: string, lineIndex: number) => {
+    wrappedLines.forEach((range, lineIndex) => {
       if (lineIndex > 0) {
         checkPageBreak(5.5);
       }
-
-      let currentX = marginX;
-      const lineLen = wLine.length;
-      let cumulativeRef = 0;
-
-      segments.forEach((seg) => {
-        const segStart = cumulativeRef;
-        const segEnd = cumulativeRef + seg.text.length;
-        cumulativeRef = segEnd;
-
-        const lineStartInRaw = lineTextOffset;
-        const lineEndInRaw = lineTextOffset + lineLen;
-
-        const overlapStart = Math.max(segStart, lineStartInRaw);
-        const overlapEnd = Math.min(segEnd, lineEndInRaw);
-
-        if (overlapStart < overlapEnd) {
-          const pieceStartIdx = overlapStart - segStart;
-          const pieceEndIdx = overlapEnd - segStart;
-          const pieceText = seg.text.substring(pieceStartIdx, pieceEndIdx);
-
-          // We use times for standard textbook feel
-          doc.setFont('times', seg.isBold ? 'bold' : 'normal');
-          doc.setFontSize(11);
-          doc.setTextColor(textColor[0], textColor[1], textColor[2]);
-          doc.text(pieceText, currentX, yCursor);
-          
-          currentX += doc.getTextWidth(pieceText);
-        }
-      });
-
-      lineTextOffset += lineLen;
+      drawStyledLine(styled, range, 'times', 11, marginX);
       yCursor += 5.5;
     });
 
