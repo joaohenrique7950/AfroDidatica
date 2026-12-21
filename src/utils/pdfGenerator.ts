@@ -38,11 +38,54 @@ function toStyledText(text: string): StyledText {
   return { plain, bold };
 }
 
+const graphemeSegmenter =
+  typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : null;
+
+function nextCodePoint(text: string, index: number, end: number): number {
+  const code = text.charCodeAt(index);
+  return code >= 0xd800 && code <= 0xdbff && index + 1 < end ? index + 2 : index + 1;
+}
+
+/**
+ * Returns UTF-16 grapheme cluster boundary offsets within plain[start, end),
+ * starting at start and ending at end.
+ */
+function graphemeBoundaries(plain: string, start: number, end: number): number[] {
+  const boundaries: number[] = [start];
+  if (graphemeSegmenter) {
+    for (const seg of graphemeSegmenter.segment(plain.slice(start, end))) {
+      boundaries.push(start + seg.index + seg.segment.length);
+    }
+    return boundaries;
+  }
+  let i = start;
+  while (i < end) {
+    let next = nextCodePoint(plain, i, end);
+    while (next < end) {
+      const cp = plain.codePointAt(next)!;
+      if (cp === 0x200d) {
+        next = nextCodePoint(plain, next, end);
+        if (next < end) next = nextCodePoint(plain, next, end);
+      } else if ((cp >= 0x0300 && cp <= 0x036f) || (cp >= 0xfe00 && cp <= 0xfe0f) || cp === 0x200c) {
+        next = nextCodePoint(plain, next, end);
+      } else {
+        break;
+      }
+    }
+    boundaries.push(next);
+    i = next;
+  }
+  return boundaries;
+}
+
 /**
  * Splits styled text into lines that fit maxWidth, measuring every piece with the font it will be
- * drawn with. Each line is a [start, end) range of the source text, in increasing order: whitespace
- * at a line break is consumed (not drawn), whitespace inside a line is kept, and a word wider than
- * a whole line is broken inside without dropping any character.
+ * drawn with. Each line is a [start, end) range of the source text, in increasing order: breakable
+ * whitespace at a line break is consumed (not drawn), non-breaking spaces (U+00A0, U+202F) stay
+ * bound to their tokens, whitespace inside a line is kept, and a word wider than a whole line is
+ * broken on grapheme cluster boundaries without dropping any character.
  */
 function wrapStyledText(
   doc: jsPDF,
@@ -65,27 +108,97 @@ function wrapStyledText(
     }
     return total;
   };
-  const nextChar = (i: number): number => {
-    const code = plain.charCodeAt(i);
-    return code >= 0xd800 && code <= 0xdbff && i + 1 < plain.length ? i + 2 : i + 1;
-  };
 
   const lines: SourceRange[] = [];
   let lineStart = -1;
   let lineEnd = -1;
   const startLineWith = (wordStart: number, wordEnd: number) => {
-    let s = wordStart;
-    while (width(s, wordEnd) > maxWidth) {
-      let e = nextChar(s); // at least one character per line
-      while (e < wordEnd && width(s, nextChar(e)) <= maxWidth) e = nextChar(e);
-      lines.push({ start: s, end: e });
-      s = e;
+    if (width(wordStart, wordEnd) <= maxWidth) {
+      lineStart = wordStart;
+      lineEnd = wordEnd;
+      return;
     }
-    lineStart = s;
-    lineEnd = wordEnd;
+    const boundaries = graphemeBoundaries(plain, wordStart, wordEnd);
+    const count = boundaries.length - 1;
+    let cur = 0;
+    let prevLen = 0;
+    while (cur < count) {
+      if (cur + 1 === count) {
+        lineStart = boundaries[cur];
+        lineEnd = wordEnd;
+        return;
+      }
+      const s = boundaries[cur];
+      let lo = cur + 1; // at least one grapheme per line
+      let hi = count;
+
+      if (prevLen > 0) {
+        const probe = Math.min(count, cur + prevLen);
+        if (width(s, boundaries[probe]) <= maxWidth) {
+          if (probe === count) {
+            lineStart = s;
+            lineEnd = wordEnd;
+            return;
+          }
+          lo = probe;
+          let step = 1;
+          while (lo < count) {
+            const next = Math.min(count, lo + step);
+            if (width(s, boundaries[next]) <= maxWidth) {
+              lo = next;
+              if (lo === count) {
+                lineStart = s;
+                lineEnd = wordEnd;
+                return;
+              }
+              step *= 2;
+            } else {
+              hi = next;
+              break;
+            }
+          }
+        } else {
+          hi = probe;
+          if (probe - 1 > cur && width(s, boundaries[probe - 1]) <= maxWidth) {
+            lo = probe - 1;
+          }
+        }
+      } else {
+        let step = 1;
+        while (true) {
+          const next = Math.min(count, cur + step);
+          if (width(s, boundaries[next]) <= maxWidth) {
+            lo = next;
+            if (lo === count) {
+              lineStart = s;
+              lineEnd = wordEnd;
+              return;
+            }
+            step *= 2;
+          } else {
+            hi = next;
+            break;
+          }
+        }
+      }
+
+      while (lo + 1 < hi) {
+        const mid = (lo + hi) >> 1;
+        if (width(s, boundaries[mid]) <= maxWidth) {
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+
+      lines.push({ start: s, end: boundaries[lo] });
+      prevLen = lo - cur;
+      cur = lo;
+    }
   };
 
-  const wordRe = /\S+/g;
+  // Break only on breakable whitespace; keep U+00A0 and U+202F attached inside tokens.
+  const wordRe = /(?:[^\s]|[\u00A0\u202F])+/g;
   let match: RegExpExecArray | null;
   while ((match = wordRe.exec(plain)) !== null) {
     const wordStart = match.index;

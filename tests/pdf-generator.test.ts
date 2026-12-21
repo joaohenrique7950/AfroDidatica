@@ -13,6 +13,7 @@ import { jsPDF } from 'jspdf';
 import type { GeneratedPedagogy } from '../src/types';
 import { aiMaterialNotice, markdownWithNotice, plainTextWithNotice } from '../src/utils/aiNotice';
 import { translations } from '../src/utils/translations';
+import { defaultHistoricalPoints } from '../src/data/defaultDataset';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const generatorUrl = pathToFileURL(join(here, '..', 'src', 'utils', 'pdfGenerator.ts')).href;
@@ -63,6 +64,86 @@ function exportPdf(resource: GeneratedPedagogy, gradeLevel?: string): Buffer {
   assert.equal(pdf.subarray(0, 5).toString('latin1'), '%PDF-', 'valid PDF header');
   assert.ok(pdf.subarray(-6).toString('latin1').includes('%%EOF'), 'complete PDF');
   return pdf;
+}
+
+interface CapturedTextCall {
+  page: number;
+  font: string;
+  style: string;
+  size: number;
+  xMm: number;
+  yMm: number;
+  text: string;
+}
+
+function exportPdfDetailed(resource: GeneratedPedagogy, gradeLevel?: string): { pdf: Buffer; calls: CapturedTextCall[] } {
+  const cwd = join(workRoot, `case-${++caseCounter}`);
+  mkdirSync(cwd);
+  const args = gradeLevel === undefined ? [resource] : [resource, gradeLevel];
+  const jspdfUrl = import.meta.resolve('jspdf');
+  const script =
+    `import { writeFileSync } from 'node:fs';` +
+    `const { jsPDF } = await import(${JSON.stringify(jspdfUrl)});` +
+    `const calls = [];` +
+    `jsPDF.API.events.push(['initialized', function () {` +
+    `  const origText = this.text;` +
+    `  this.text = function (text, x, y, ...rest) {` +
+    `    const f = this.getFont();` +
+    `    const pg = this.getCurrentPageInfo().pageNumber;` +
+    `    const size = this.getFontSize();` +
+    `    const arr = Array.isArray(text) ? text : [String(text)];` +
+    `    for (const s of arr) calls.push({ page: pg, font: f.fontName, style: f.fontStyle, size, xMm: Number(x), yMm: Number(y), text: s });` +
+    `    return origText.call(this, text, x, y, ...rest);` +
+    `  };` +
+    `}]);` +
+    `const m = await import(${JSON.stringify(generatorUrl)});` +
+    `m.generatePedagogyPDF(...JSON.parse(process.env.AF03_ARGS));` +
+    `writeFileSync('calls.json', JSON.stringify(calls), 'utf8');`;
+  const env: NodeJS.ProcessEnv = { ...process.env, AF03_ARGS: JSON.stringify(args) };
+  delete env.NODE_OPTIONS;
+  const run = spawnSync(process.execPath, ['--import', tsxUrl, '--input-type=module', '-e', script], {
+    cwd,
+    env,
+    encoding: 'utf8',
+    timeout: 60_000
+  });
+  assert.equal(run.status, 0, `generator child failed: ${run.error ?? ''} ${run.stderr}`);
+  const pdfFiles = readdirSync(cwd).filter((f) => f.endsWith('.pdf'));
+  assert.deepEqual(pdfFiles, ['ancient_africa_pedagogy_aula.pdf'], 'exactly one PDF saved with the usual name');
+  const pdf = readFileSync(join(cwd, pdfFiles[0]));
+  assert.equal(pdf.subarray(0, 5).toString('latin1'), '%PDF-', 'valid PDF header');
+  assert.ok(pdf.subarray(-6).toString('latin1').includes('%%EOF'), 'complete PDF');
+  const calls = JSON.parse(readFileSync(join(cwd, 'calls.json'), 'utf8')) as CapturedTextCall[];
+  return { pdf, calls };
+}
+
+function bodyLinesFromCalls(calls: CapturedTextCall[]): Line[] {
+  const lines: Line[] = [];
+  let pending: { text: string; xMm: number } | undefined;
+  for (const c of calls) {
+    if (c.font === 'helvetica' && c.style === 'bold' && c.size === 10.5) {
+      if (pending) throw new Error(`list marker without text: ${pending.text}`);
+      pending = { text: c.text, xMm: c.xMm };
+      continue;
+    }
+    const kind: Kind | null =
+      c.size === 11 && c.font === 'times' ? 'para' : c.size === 10 && c.font === 'helvetica' ? 'list' : null;
+    if (!kind) continue;
+    const pdfFont =
+      kind === 'para'
+        ? (c.style === 'bold' ? 'Times-Bold' : 'Times-Roman')
+        : (c.style === 'bold' ? 'Helvetica-Bold' : 'Helvetica');
+    const piece: Piece = { text: c.text, bold: c.style === 'bold', font: pdfFont, size: c.size, xMm: c.xMm };
+    const last = lines[lines.length - 1];
+    if (!pending && last && last.page === c.page && Math.abs(last.yMm - c.yMm) < 0.01 && last.kind === kind) {
+      last.pieces.push(piece);
+    } else {
+      lines.push({ page: c.page, yMm: c.yMm, kind, bullet: pending?.text, bulletXMm: pending?.xMm, pieces: [piece] });
+      pending = undefined;
+    }
+  }
+  if (pending) throw new Error('dangling list marker');
+  return lines;
 }
 
 // ---- Focal reader for the uncompressed PDFs jsPDF writes (tests only) ---------------------
@@ -262,18 +343,36 @@ function widthMm(text: string, font: string, size: number): number {
 function styledWidthMm(block: Block, start: number, end: number): number {
   const layout = LAYOUT[block.kind];
   let w = 0;
-  for (let k = start; k < end; k++) {
-    const font = layout.family === 'times' ? (block.bold[k] ? 'Times-Bold' : 'Times-Roman') : block.bold[k] ? 'Helvetica-Bold' : 'Helvetica';
-    w += widthMm(block.text[k], font, layout.size);
+  let i = start;
+  while (i < end) {
+    let j = i + 1;
+    while (j < end && block.bold[j] === block.bold[i]) j++;
+    const font = layout.family === 'times' ? (block.bold[i] ? 'Times-Bold' : 'Times-Roman') : block.bold[i] ? 'Helvetica-Bold' : 'Helvetica';
+    w += widthMm(block.text.slice(i, j), font, layout.size);
+    i = j;
   }
   return w;
 }
 
+// Breakable whitespace excludes non-breaking spaces U+00A0 and U+202F.
+const BREAKABLE_WS = /[^\S\u00A0\u202F]/;
+const LEADING_BREAKABLE_WS = /^[^\S\u00A0\u202F]+/;
+const EDGE_BREAKABLE_WS = /^[^\S\u00A0\u202F]|[^\S\u00A0\u202F]$/;
+
+function isHighSurrogate(code: number): boolean {
+  return code >= 0xd800 && code <= 0xdbff;
+}
+function isLowSurrogate(code: number): boolean {
+  return code >= 0xdc00 && code <= 0xdfff;
+}
+
 /**
  * Compares the drawn body with the expected blocks, in order. Between two lines of a block the
- * PDF cannot show the separator, so a whole whitespace run of the source may be consumed there
- * (and must not be drawn); a boundary with no whitespace is accepted only inside a token that is
- * wider than the available line (an internal word break). Text and bold must match per position.
+ * PDF cannot show the separator, so a whole breakable whitespace run of the source may be consumed
+ * there (and must not be drawn); non-breaking spaces (U+00A0, U+202F) are NOT breakable separators.
+ * A boundary with no breakable whitespace is accepted only inside a token wider than the available
+ * line, and must not split a combining accent, surrogate pair or ZWJ sequence. Text and bold must
+ * match per position.
  */
 function compareBody(blocks: Block[], lines: Line[]): string[] {
   const errors: string[] = [];
@@ -289,19 +388,31 @@ function compareBody(blocks: Block[], lines: Line[]): string[] {
       if (first && b.kind === 'list' && line.bullet !== b.marker) errors.push(`block ${bi}: marker ${line.bullet} != ${b.marker}`);
       if (!first && line.bullet !== undefined) errors.push(`block ${bi}: repeated marker on line ${li}`);
       if (!first) {
-        const ws = /^\s+/.exec(b.text.slice(pos));
+        const ws = LEADING_BREAKABLE_WS.exec(b.text.slice(pos));
         if (ws) pos += ws[0].length;
         else {
+          if (b.text[pos] === '\u00A0' || b.text[pos] === '\u202F') {
+            errors.push(`block ${bi}: broke at protected non-breaking space U+${b.text.charCodeAt(pos).toString(16).toUpperCase().padStart(4, '0')} at ${pos}`);
+          }
+          if (pos > 0 && isHighSurrogate(b.text.charCodeAt(pos - 1)) && isLowSurrogate(b.text.charCodeAt(pos))) {
+            errors.push(`block ${bi}: split surrogate pair at ${pos}`);
+          }
+          if (/^\p{M}/u.test(b.text.slice(pos))) {
+            errors.push(`block ${bi}: orphan combining mark at ${pos}`);
+          }
+          if (pos > 0 && (b.text[pos] === '\u200D' || b.text[pos - 1] === '\u200D')) {
+            errors.push(`block ${bi}: split ZWJ sequence at ${pos}`);
+          }
           let s = pos;
           let e = pos;
-          while (s > 0 && !/\s/.test(b.text[s - 1])) s--;
-          while (e < b.text.length && !/\s/.test(b.text[e])) e++;
+          while (s > 0 && !BREAKABLE_WS.test(b.text[s - 1])) s--;
+          while (e < b.text.length && !BREAKABLE_WS.test(b.text[e])) e++;
           if (styledWidthMm(b, s, e) <= LAYOUT[b.kind].width) errors.push(`block ${bi}: break without separator at ${pos} inside a token that fits`);
         }
       }
       const text = line.pieces.map((p) => p.text).join('');
       if (!text) { errors.push(`block ${bi}: empty line ${li}`); return errors; }
-      if (/^\s|\s$/.test(text)) errors.push(`block ${bi}: line ${li} has edge whitespace ${JSON.stringify(text)}`);
+      if (EDGE_BREAKABLE_WS.test(text)) errors.push(`block ${bi}: line ${li} has edge whitespace ${JSON.stringify(text)}`);
       if (!b.text.startsWith(text, pos)) {
         errors.push(`block ${bi}: at ${pos} expected ${JSON.stringify(b.text.slice(pos, pos + text.length))} observed ${JSON.stringify(text)}`);
         return errors;
@@ -526,4 +637,245 @@ test('comparator rejects corrupted bodies', () => {
     { text: 'tres', bold: false, font: 'Times-Roman', size: 11, xMm: 40 }
   ] }];
   assert.notDeepEqual(compareBody([boldBlock], shifted), [], 'shifted bold span must be rejected');
+
+  // Protected non-breaking spaces (U+00A0 and U+202F) must not be consumed at line breaks
+  for (const sep of ['\u00A0', '\u202F']) {
+    const nbText = `Prefixo longo 1${sep}500 fim`;
+    const nbBlock: Block = { kind: 'para', text: nbText, bold: [...nbText].map(() => false) };
+    const splitLines: Line[] = [
+      { page: 1, yMm: 100, kind: 'para', pieces: [{ text: 'Prefixo longo 1', bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] },
+      { page: 1, yMm: 105.5, kind: 'para', pieces: [{ text: '500 fim', bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] }
+    ];
+    assert.notDeepEqual(compareBody([nbBlock], splitLines), [], `split across U+${sep.charCodeAt(0).toString(16)} must be rejected`);
+    const intactLines: Line[] = [
+      { page: 1, yMm: 100, kind: 'para', pieces: [{ text: 'Prefixo longo', bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] },
+      { page: 1, yMm: 105.5, kind: 'para', pieces: [{ text: `1${sep}500 fim`, bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] }
+    ];
+    assert.deepEqual(compareBody([nbBlock], intactLines), [], `intact group with U+${sep.charCodeAt(0).toString(16)} accepted`);
+  }
+
+  // Orphan combining mark on internal word break must be rejected
+  const longComb = 'a'.repeat(98) + 'e\u0301' + 'zzzzz';
+  const combBlock: Block = { kind: 'para', text: longComb, bold: Array.from({ length: longComb.length }, () => false) };
+  const orphanLines: Line[] = [
+    { page: 1, yMm: 100, kind: 'para', pieces: [{ text: 'a'.repeat(98) + 'e', bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] },
+    { page: 1, yMm: 105.5, kind: 'para', pieces: [{ text: '\u0301zzzzz', bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] }
+  ];
+  assert.notDeepEqual(compareBody([combBlock], orphanLines), [], 'orphan combining mark must be rejected');
+  const intactCombLines: Line[] = [
+    { page: 1, yMm: 100, kind: 'para', pieces: [{ text: 'a'.repeat(98), bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] },
+    { page: 1, yMm: 105.5, kind: 'para', pieces: [{ text: 'e\u0301zzzzz', bold: false, font: 'Times-Roman', size: 11, xMm: 20 }] }
+  ];
+  assert.deepEqual(compareBody([combBlock], intactCombLines), [], 'intact combining cluster accepted');
+});
+
+// ---- T7: non-breaking spaces U+00A0 and U+202F vs breakable U+0020 (paragraph and list) ----
+test('T7 non-breaking spaces U+00A0 and U+202F keep numeric groups intact while U+0020 breaks', async (t) => {
+  const layouts = [
+    { kind: 'para' as const, font: 'Times-Roman', size: 11, maxWidth: 170, prefixLine: (s: string) => s },
+    { kind: 'list' as const, font: 'Helvetica', size: 10, maxWidth: 162, prefixLine: (s: string) => `- ${s}` }
+  ];
+
+  for (const layout of layouts) {
+    // Deterministic prefix using real jsPDF metrics so "1" fits, "1<sep>500" overflows, and "1<sep>500" fits on next line.
+    let prefix = 'Texto de controle ';
+    while (widthMm(`${prefix}a 1`, layout.font, layout.size) <= layout.maxWidth) {
+      prefix += 'a';
+    }
+    const wWithOne = widthMm(`${prefix} 1`, layout.font, layout.size);
+    assert.ok(wWithOne <= layout.maxWidth, `${layout.kind}: prefix + " 1" fits (${wWithOne.toFixed(2)} <= ${layout.maxWidth})`);
+
+    await t.test(`${layout.kind}: U+00A0 keeps 1\\u00A0500 intact in doc.text and saved PDF`, () => {
+      const group = '1\u00A0500';
+      const body = `${prefix} **${group}**`;
+      assert.ok(widthMm(`${prefix} ${group}`, layout.font, layout.size) > layout.maxWidth, 'overflows first line');
+      assert.ok(widthMm(group, layout.font, layout.size) <= layout.maxWidth, 'fits on next line');
+
+      const content = layout.prefixLine(body);
+      const { pdf, calls } = exportPdfDetailed(resourceWith(content));
+      const blocks = expectedBlocks(content);
+
+      const callLines = bodyLinesFromCalls(calls);
+      assert.deepEqual(compareBody(blocks, callLines), [], 'doc.text calls match expected body');
+      assert.equal(callLines.length, 2, 'wraps onto two lines');
+      assert.equal(callLines[0].pieces.map((p) => p.text).join(''), prefix);
+      assert.equal(callLines[1].pieces.map((p) => p.text).join(''), group);
+      assert.ok(callLines[1].pieces.every((p) => p.bold), 'bold style preserved on protected group');
+
+      // U+00A0 is representable in CP1252 (0xA0), so the saved PDF must also preserve it intact
+      const { items } = readPdfText(pdf);
+      const pdfLines = bodyLines(items);
+      assert.deepEqual(compareBody(blocks, pdfLines), [], 'saved PDF matches expected body');
+      assert.deepEqual(geometryErrors(pdfLines, noticeYMm(items) + 3), [], 'saved PDF geometry');
+      assert.equal(pdfLines[1].pieces.map((p) => p.text).join(''), group);
+      if (layout.kind === 'list') {
+        assert.equal(pdfLines[0].bullet, '•', 'single bullet on line 1');
+        assert.equal(pdfLines[1].bullet, undefined, 'no repeated bullet on line 2');
+      }
+    });
+
+    await t.test(`${layout.kind}: U+202F keeps 1\\u202F500 intact in doc.text capture`, () => {
+      const group = '1\u202F500';
+      const body = `${prefix} ${group}`;
+      assert.ok(widthMm(`${prefix} ${group}`, layout.font, layout.size) > layout.maxWidth, 'overflows first line');
+      assert.ok(widthMm(group, layout.font, layout.size) <= layout.maxWidth, 'fits on next line');
+
+      const content = layout.prefixLine(body);
+      const { calls } = exportPdfDetailed(resourceWith(content));
+      const blocks = expectedBlocks(content);
+      const callLines = bodyLinesFromCalls(calls);
+      assert.deepEqual(compareBody(blocks, callLines), [], 'doc.text calls keep 1\\u202F500 intact');
+      assert.equal(callLines.length, 2, 'wraps onto two lines');
+      assert.equal(callLines[0].pieces.map((p) => p.text).join(''), prefix);
+      assert.equal(callLines[1].pieces.map((p) => p.text).join(''), group);
+      if (layout.kind === 'list') {
+        assert.equal(callLines[0].bullet, '•', 'single bullet on line 1');
+        assert.equal(callLines[1].bullet, undefined, 'no repeated bullet on line 2');
+      }
+    });
+
+    await t.test(`${layout.kind}: U+0020 control still breaks between 1 and 500`, () => {
+      const content = layout.prefixLine(`${prefix} 1 500`);
+      const r = checkExport(content);
+      assert.deepEqual(r.errors, []);
+      assert.deepEqual(r.geometry, []);
+      assert.equal(r.lines.length, 2);
+      assert.equal(r.lines[0].pieces.map((p) => p.text).join(''), `${prefix} 1`);
+      assert.equal(r.lines[1].pieces.map((p) => p.text).join(''), '500');
+    });
+
+    await t.test(`${layout.kind}: protected groups that fit stay on a single line`, () => {
+      for (const sep of ['\u00A0', '\u202F']) {
+        const content = layout.prefixLine(`Curto 1${sep}500 fim`);
+        const { calls } = exportPdfDetailed(resourceWith(content));
+        const callLines = bodyLinesFromCalls(calls);
+        assert.equal(callLines.length, 1);
+        assert.equal(callLines[0].pieces.map((p) => p.text).join(''), `Curto 1${sep}500 fim`);
+      }
+    });
+  }
+});
+
+// ---- T8: grapheme clusters (combining accents, surrogates, ZWJ, oversized grapheme) --------
+test('T8 grapheme clusters are never split across line breaks', async (t) => {
+  const layouts = [
+    { kind: 'para' as const, font: 'Times-Roman', size: 11, maxWidth: 170, prefixLine: (s: string) => s },
+    { kind: 'list' as const, font: 'Helvetica', size: 10, maxWidth: 162, prefixLine: (s: string) => `- ${s}` }
+  ];
+
+  for (const layout of layouts) {
+    let k = 1;
+    while (widthMm(`${'a'.repeat(k)}e`, layout.font, layout.size) <= layout.maxWidth) k++;
+    k--;
+    assert.ok(widthMm(`${'a'.repeat(k)}e`, layout.font, layout.size) <= layout.maxWidth);
+    assert.ok(widthMm(`${'a'.repeat(k)}e\u0301`, layout.font, layout.size) > layout.maxWidth);
+
+    await t.test(`${layout.kind}: decomposed e+U+0301 stays together (literal boundary k=${k})`, () => {
+      const word = `${'a'.repeat(k)}e\u0301zzzzz`;
+      const content = layout.prefixLine(word);
+      const { calls } = exportPdfDetailed(resourceWith(content));
+      const callLines = bodyLinesFromCalls(calls);
+      assert.deepEqual(compareBody(expectedBlocks(content), callLines), []);
+      assert.deepEqual(
+        callLines.map((l) => l.pieces.map((p) => p.text).join('')),
+        ['a'.repeat(k), 'e\u0301zzzzz']
+      );
+    });
+
+    await t.test(`${layout.kind}: precomposed é control stays intact in doc.text and saved PDF`, () => {
+      const word = `${'a'.repeat(k)}\u00e9zzzzz`;
+      const content = layout.prefixLine(word);
+      const r = checkExport(content);
+      assert.deepEqual(r.errors, []);
+      assert.deepEqual(r.geometry, []);
+      assert.deepEqual(
+        r.lines.map((l) => l.pieces.map((p) => p.text).join('')),
+        [`${'a'.repeat(k)}\u00e9`, 'zzzzz']
+      );
+    });
+  }
+
+  await t.test('surrogate pair and ZWJ sequence stay intact at line boundary', () => {
+    let ks = 1;
+    while (widthMm(`${'a'.repeat(ks)}\uD83D`, 'Times-Roman', 11) <= 170) ks++;
+    ks--;
+    const surWord = `${'a'.repeat(ks)}\uD83D\uDE00zzz`;
+    const surLines = bodyLinesFromCalls(exportPdfDetailed(resourceWith(surWord)).calls);
+    assert.deepEqual(compareBody(expectedBlocks(surWord), surLines), []);
+    assert.equal(surLines.map((l) => l.pieces.map((p) => p.text).join('')).join(''), surWord);
+    assert.ok(surLines.some((l) => l.pieces.some((p) => p.text.includes('\uD83D\uDE00'))), 'surrogate pair kept whole');
+
+    let kz = 1;
+    while (widthMm(`${'a'.repeat(kz)}\uD83D\uDC69`, 'Times-Roman', 11) <= 170) kz++;
+    kz--;
+    const zwjSeq = '\uD83D\uDC69\u200D\uD83D\uDD2C';
+    const zwjWord = `${'a'.repeat(kz)}${zwjSeq}zzz`;
+    const zwjLines = bodyLinesFromCalls(exportPdfDetailed(resourceWith(zwjWord)).calls);
+    assert.deepEqual(compareBody(expectedBlocks(zwjWord), zwjLines), []);
+    assert.equal(zwjLines.map((l) => l.pieces.map((p) => p.text).join('')).join(''), zwjWord);
+    assert.ok(zwjLines.some((l) => l.pieces.some((p) => p.text.includes(zwjSeq))), 'ZWJ sequence kept whole');
+  });
+
+  await t.test('permitted breaks before and after a combining grapheme still work', () => {
+    // Break AFTER e+U+0301 (e+U+0301 fits on line 1, "depois" wraps to line 2)
+    let fitPrefix = 'Palavra ';
+    while (widthMm(`${fitPrefix}a e\u0301`, 'Times-Roman', 11) <= 170) fitPrefix += 'a';
+    assert.ok(widthMm(`${fitPrefix} e\u0301`, 'Times-Roman', 11) <= 170);
+    assert.ok(widthMm(`${fitPrefix} e\u0301 depois`, 'Times-Roman', 11) > 170);
+    const afterContent = `${fitPrefix} e\u0301 depois`;
+    const afterLines = bodyLinesFromCalls(exportPdfDetailed(resourceWith(afterContent)).calls);
+    assert.deepEqual(compareBody(expectedBlocks(afterContent), afterLines), []);
+    assert.deepEqual(
+      afterLines.map((l) => l.pieces.map((p) => p.text).join('')),
+      [`${fitPrefix} e\u0301`, 'depois']
+    );
+
+    // Break BEFORE e+U+0301 (fitPrefix+'a' fits on line 1, "e+U+0301 depois" wraps to line 2)
+    const beforePrefix = `${fitPrefix}a`;
+    assert.ok(widthMm(beforePrefix, 'Times-Roman', 11) <= 170);
+    assert.ok(widthMm(`${beforePrefix} e\u0301`, 'Times-Roman', 11) > 170);
+    const beforeContent = `${beforePrefix} e\u0301 depois`;
+    const beforeLines = bodyLinesFromCalls(exportPdfDetailed(resourceWith(beforeContent)).calls);
+    assert.deepEqual(compareBody(expectedBlocks(beforeContent), beforeLines), []);
+    assert.deepEqual(
+      beforeLines.map((l) => l.pieces.map((p) => p.text).join('')),
+      [beforePrefix, 'e\u0301 depois']
+    );
+  });
+
+  await t.test('single grapheme wider than maxWidth terminates safely and is preserved whole', () => {
+    const hugeGrapheme = `e${'\u0301'.repeat(90)}`;
+    assert.ok(widthMm(hugeGrapheme, 'Times-Roman', 11) > 170, 'single grapheme exceeds line width');
+    const content = `${hugeGrapheme} fim`;
+    const lines = bodyLinesFromCalls(exportPdfDetailed(resourceWith(content)).calls);
+    assert.deepEqual(
+      lines.map((l) => l.pieces.map((p) => p.text).join('')),
+      [hugeGrapheme, 'fim']
+    );
+  });
+});
+
+// ---- T9: public rosetta_kemet (source.en and content.en) textual fidelity and 196 BC -------
+test('T9 rosetta_kemet source.en and content.en preserve full text and 196 BC (both signatures)', () => {
+  const rosetta = defaultHistoricalPoints
+    .flatMap((pt) => pt.primaryDocuments ?? [])
+    .find((doc) => doc.id === 'rosetta_kemet');
+  assert.ok(rosetta, 'rosetta_kemet present in defaultDataset');
+  const content = `${rosetta.source.en}\n\n${rosetta.content.en}`;
+  for (const gradeLevel of [undefined, 'high']) {
+    const resource: GeneratedPedagogy = {
+      ...resourceWith(content),
+      language: 'en',
+      pointName: 'Kemet'
+    };
+    const { pages, items } = readPdfText(exportPdf(resource, gradeLevel));
+    assert.ok(pages >= 1);
+    const lines = bodyLines(items);
+    const blocks = expectedBlocks(content);
+    assert.deepEqual(compareBody(blocks, lines), [], `rosetta body (gradeLevel=${gradeLevel ?? 'none'})`);
+    assert.deepEqual(geometryErrors(lines, noticeYMm(items) + 3), [], 'rosetta geometry');
+    const joined = lines.map((l) => l.pieces.map((p) => p.text).join('')).join(' ');
+    assert.ok(joined.includes('196 BC'), '196 BC preserved');
+    assert.ok(joined.includes(rosetta.source.en), 'source.en preserved verbatim');
+  }
 });
