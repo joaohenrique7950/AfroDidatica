@@ -333,12 +333,18 @@ function expectedBlocks(content: string): Block[] {
 }
 
 const metrics = new jsPDF({ unit: 'mm', format: 'a4' });
+/**
+ * Independent unkerned PDF Tj advance width: sums isolated single-character advances so no
+ * kerning pair adjustment is applied (matching PDF Tj operator rendering).
+ */
 function widthMm(text: string, font: string, size: number): number {
   const family = font.startsWith('Times') ? 'times' : 'helvetica';
   const style = font.endsWith('Bold') ? 'bold' : /Oblique|Italic/.test(font) ? 'italic' : 'normal';
   metrics.setFont(family, style);
   metrics.setFontSize(size);
-  return metrics.getTextWidth(text);
+  let total = 0;
+  for (const ch of text) total += metrics.getTextWidth(ch);
+  return total;
 }
 function styledWidthMm(block: Block, start: number, end: number): number {
   const layout = LAYOUT[block.kind];
@@ -714,23 +720,35 @@ test('T7 non-breaking spaces U+00A0 and U+202F keep numeric groups intact while 
       }
     });
 
-    await t.test(`${layout.kind}: U+202F keeps 1\\u202F500 intact in doc.text capture`, () => {
-      const group = '1\u202F500';
-      const body = `${prefix} ${group}`;
-      assert.ok(widthMm(`${prefix} ${group}`, layout.font, layout.size) > layout.maxWidth, 'overflows first line');
-      assert.ok(widthMm(group, layout.font, layout.size) <= layout.maxWidth, 'fits on next line');
+    await t.test(`${layout.kind}: U+202F keeps 1\\u202F500 grouped and projects to 1\\u00A0500 in PDF`, () => {
+      const inputGroup = '1\u202F500';
+      const expectedDrawnGroup = '1\u00A0500';
+      const body = `${prefix} ${inputGroup}`;
+      assert.ok(widthMm(`${prefix} ${expectedDrawnGroup}`, layout.font, layout.size) > layout.maxWidth, 'overflows first line');
+      assert.ok(widthMm(expectedDrawnGroup, layout.font, layout.size) <= layout.maxWidth, 'fits on next line');
 
       const content = layout.prefixLine(body);
-      const { calls } = exportPdfDetailed(resourceWith(content));
-      const blocks = expectedBlocks(content);
+      const resource = resourceWith(content);
+      const { pdf, calls } = exportPdfDetailed(resource);
+      // Original resource content stays immutable with U+202F
+      assert.ok(resource.content.includes(inputGroup), 'input literal U+202F preserved untouched');
+
+      const expectedProjectedBlocks = expectedBlocks(layout.prefixLine(`${prefix} ${expectedDrawnGroup}`));
       const callLines = bodyLinesFromCalls(calls);
-      assert.deepEqual(compareBody(blocks, callLines), [], 'doc.text calls keep 1\\u202F500 intact');
+      assert.deepEqual(compareBody(expectedProjectedBlocks, callLines), [], 'doc.text calls project 1\\u202F500 to 1\\u00A0500 intact');
       assert.equal(callLines.length, 2, 'wraps onto two lines');
       assert.equal(callLines[0].pieces.map((p) => p.text).join(''), prefix);
-      assert.equal(callLines[1].pieces.map((p) => p.text).join(''), group);
+      assert.equal(callLines[1].pieces.map((p) => p.text).join(''), expectedDrawnGroup);
+
+      // Saved PDF must render 1\u00A0500 without spurious slash or NUL bytes
+      const { items } = readPdfText(pdf);
+      const pdfLines = bodyLines(items);
+      assert.deepEqual(compareBody(expectedProjectedBlocks, pdfLines), [], 'saved PDF matches projected literal 1\\u00A0500');
+      assert.deepEqual(geometryErrors(pdfLines, noticeYMm(items) + 3), [], 'saved PDF geometry');
+      assert.equal(pdfLines[1].pieces.map((p) => p.text).join(''), expectedDrawnGroup);
       if (layout.kind === 'list') {
-        assert.equal(callLines[0].bullet, '•', 'single bullet on line 1');
-        assert.equal(callLines[1].bullet, undefined, 'no repeated bullet on line 2');
+        assert.equal(pdfLines[0].bullet, '•', 'single bullet on line 1');
+        assert.equal(pdfLines[1].bullet, undefined, 'no repeated bullet on line 2');
       }
     });
 
@@ -745,12 +763,15 @@ test('T7 non-breaking spaces U+00A0 and U+202F keep numeric groups intact while 
     });
 
     await t.test(`${layout.kind}: protected groups that fit stay on a single line`, () => {
-      for (const sep of ['\u00A0', '\u202F']) {
-        const content = layout.prefixLine(`Curto 1${sep}500 fim`);
-        const { calls } = exportPdfDetailed(resourceWith(content));
+      for (const [inputSep, expectedSep] of [['\u00A0', '\u00A0'], ['\u202F', '\u00A0']] as const) {
+        const content = layout.prefixLine(`Curto 1${inputSep}500 fim`);
+        const { pdf, calls } = exportPdfDetailed(resourceWith(content));
         const callLines = bodyLinesFromCalls(calls);
         assert.equal(callLines.length, 1);
-        assert.equal(callLines[0].pieces.map((p) => p.text).join(''), `Curto 1${sep}500 fim`);
+        assert.equal(callLines[0].pieces.map((p) => p.text).join(''), `Curto 1${expectedSep}500 fim`);
+        const pdfLines = bodyLines(readPdfText(pdf).items);
+        assert.equal(pdfLines.length, 1);
+        assert.equal(pdfLines[0].pieces.map((p) => p.text).join(''), `Curto 1${expectedSep}500 fim`);
       }
     });
   }
@@ -878,4 +899,83 @@ test('T9 rosetta_kemet source.en and content.en preserve full text and 196 BC (b
     assert.ok(joined.includes('196 BC'), '196 BC preserved');
     assert.ok(joined.includes(rosetta.source.en), 'source.en preserved verbatim');
   }
+});
+
+// ---- T10: H1 — U+202F between digits renders without spurious slash, authentic '/' kept ----
+test('T10 U+202F between digits emits clean WinAnsi U+00A0 without slash while authentic slash survives', () => {
+  const content = [
+    '1\u202F500',
+    '- 1\u202F500',
+    '**12\u202F345\u202F678**',
+    '- **1\u202F500**',
+    '**1**\u202F500 e 1\u202F**500**',
+    '1\u00A0500',
+    '1 500',
+    '1 /500'
+  ].join('\n');
+  const expectedPdfContent = [
+    '1\u00A0500',
+    '- 1\u00A0500',
+    '**12\u00A0345\u00A0678**',
+    '- **1\u00A0500**',
+    '**1**\u00A0500 e 1\u00A0**500**',
+    '1\u00A0500',
+    '1 500',
+    '1 /500'
+  ].join('\n');
+  const { items } = readPdfText(exportPdf(resourceWith(content)));
+  const lines = bodyLines(items);
+  assert.deepEqual(compareBody(expectedBlocks(expectedPdfContent), lines), [], 'emitted PDF operators match literal expectations');
+  assert.deepEqual(geometryErrors(lines, noticeYMm(items) + 3), [], 'emitted PDF geometry');
+  const texts = lines.map((l) => l.pieces.map((p) => p.text).join(''));
+  assert.equal(texts[0], '1\u00A0500');
+  assert.equal(texts[2], '12\u00A0345\u00A0678');
+  assert.equal(texts[4], '1\u00A0500 e 1\u00A0500');
+  assert.equal(texts[7], '1 /500', 'authentic slash must remain visible');
+  assert.ok(!texts.slice(0, 7).some((t) => t.includes('/')), 'no spurious slash in numeric groups');
+
+  // Line-boundary wrapping with normal/bold text before 1\u202F500 and 12\u202F345\u202F678
+  let pfx = '**Resumo** de controle ';
+  while (widthMm(`${pfx.replaceAll('**', '')}a 12`, 'Times-Roman', 11) <= 170) pfx += 'a';
+  const boundaryContent = `${pfx} **12\u202F345\u202F678** e **1\u202F500**`;
+  const boundaryExpected = `${pfx} **12\u00A0345\u00A0678** e **1\u00A0500**`;
+  const bItems = readPdfText(exportPdf(resourceWith(boundaryContent))).items;
+  const bLines = bodyLines(bItems);
+  assert.deepEqual(compareBody(expectedBlocks(boundaryExpected), bLines), [], 'line-boundary U+202F with bold');
+  assert.deepEqual(geometryErrors(bLines, noticeYMm(bItems) + 3), [], 'line-boundary geometry');
+  assert.ok(bLines.length >= 2, 'wraps across lines');
+  assert.ok(bLines.some((l) => l.pieces.some((p) => p.text.includes('12\u00A0345\u00A0678') && p.bold)), '12 345 678 kept whole in bold');
+  assert.ok(bLines.some((l) => l.pieces.some((p) => p.text.includes('1\u00A0500') && p.bold)), '1 500 kept whole in bold');
+});
+
+// ---- T11: H2 — style transitions use unkerned Tj advances without collision or margin overflow
+test('T11 style transitions preserve unkerned Tj X-advances, contiguity and margins', () => {
+  const content = [
+    'AVALIAÇÃO **1**',
+    '**AVALIAÇÃO DO VALE DO NILO** e as fontes.',
+    '- Togo, Togo, Togo **e Gana**',
+    'Kemet **e fontes**',
+    'pré**fixo**',
+    'AVALIAÇÃO DO VALE DO NILO AVALIAÇÃO DO VALE DO NILO AVALIAÇÃO DO VALE DO NILO **TOGO** fim'
+  ].join('\n');
+  const r = checkExport(content);
+  assert.deepEqual(r.errors, [], 'body text and styles match');
+  assert.deepEqual(r.geometry, [], 'unkerned Tj piece coordinates and margins match without collision');
+
+  // Verify exact unkerned X offset of the second fragment on each style-switch line
+  const expectSecondX = (lineIdx: number, baseX: number, firstText: string, firstFont: string, size: number) => {
+    const line = r.lines[lineIdx];
+    assert.ok(line.pieces.length >= 2, `line ${lineIdx} has style switch`);
+    assert.equal(line.pieces[0].text, firstText);
+    const expectedX = baseX + widthMm(firstText, firstFont, size);
+    assert.ok(
+      Math.abs(line.pieces[1].xMm - expectedX) < 0.01,
+      `line ${lineIdx} second piece xMm=${line.pieces[1].xMm.toFixed(3)} != unkerned ${expectedX.toFixed(3)}`
+    );
+  };
+  expectSecondX(0, 20, 'AVALIAÇÃO ', 'Times-Roman', 11);
+  expectSecondX(1, 20, 'AVALIAÇÃO DO VALE DO NILO', 'Times-Bold', 11);
+  expectSecondX(2, 26, 'Togo, Togo, Togo ', 'Helvetica', 10);
+  expectSecondX(3, 20, 'Kemet ', 'Times-Roman', 11);
+  expectSecondX(4, 20, 'pré', 'Times-Roman', 11);
 });

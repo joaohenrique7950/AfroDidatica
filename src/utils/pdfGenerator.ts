@@ -20,6 +20,7 @@ function parseTextSegments(text: string): TextSegment[] {
 
 interface StyledText {
   plain: string; // text without the '**' markers
+  renderPlain: string; // index-preserving PDF projection shared by wrapping and drawing
   bold: boolean[]; // style of each UTF-16 unit of plain
 }
 
@@ -35,7 +36,7 @@ function toStyledText(text: string): StyledText {
     plain += seg.text;
     for (let k = 0; k < seg.text.length; k++) bold.push(seg.isBold);
   });
-  return { plain, bold };
+  return { plain, renderPlain: projectForPdf(plain), bold };
 }
 
 const graphemeSegmenter =
@@ -81,6 +82,30 @@ function graphemeBoundaries(plain: string, start: number, end: number): number[]
 }
 
 /**
+ * Projects U+202F (narrow no-break space) between ASCII digits into U+00A0 (no-break space)
+ * for jsPDF standard WinAnsi rendering, preserving exact UTF-16 length and source indices.
+ */
+function projectForPdf(plain: string): string {
+  return plain.replace(/(?<=\d)\u202F(?=\d)/g, '\u00A0');
+}
+
+/**
+ * Measures the unkerned PDF Tj advance width in document units (mm), matching what doc.text()
+ * renders in standard PDF Tj operators (which do not apply kerning adjustments).
+ */
+function measurePdfWidth(
+  doc: jsPDF,
+  text: string,
+  family: string,
+  style: 'normal' | 'bold',
+  fontSize: number
+): number {
+  doc.setFont(family, style);
+  doc.setFontSize(fontSize);
+  return (doc.getStringUnitWidth(text, { doKerning: false }) * fontSize) / doc.internal.scaleFactor;
+}
+
+/**
  * Splits styled text into lines that fit maxWidth, measuring every piece with the font it will be
  * drawn with. Each line is a [start, end) range of the source text, in increasing order: breakable
  * whitespace at a line break is consumed (not drawn), non-breaking spaces (U+00A0, U+202F) stay
@@ -94,16 +119,14 @@ function wrapStyledText(
   fontSize: number,
   maxWidth: number
 ): SourceRange[] {
-  const { plain, bold } = styled;
+  const { plain, renderPlain, bold } = styled;
   const width = (start: number, end: number): number => {
     let total = 0;
     let i = start;
     while (i < end) {
       let j = i + 1;
       while (j < end && bold[j] === bold[i]) j++;
-      doc.setFont(family, bold[i] ? 'bold' : 'normal');
-      doc.setFontSize(fontSize);
-      total += doc.getTextWidth(plain.slice(i, j));
+      total += measurePdfWidth(doc, renderPlain.slice(i, j), family, bold[i] ? 'bold' : 'normal', fontSize);
       i = j;
     }
     return total;
@@ -368,20 +391,22 @@ export function generatePedagogyPDF(resource: GeneratedPedagogy, gradeLevel: str
 
   /**
    * Draws one wrapped line (a range of the source text) at yCursor, piece by piece, with the same
-   * fonts used to measure it in wrapStyledText.
+   * fonts, projection and unkerned Tj advances used to measure it in wrapStyledText.
    */
   const drawStyledLine = (styled: StyledText, range: SourceRange, family: string, fontSize: number, x: number) => {
+    const { renderPlain } = styled;
     let currentX = x;
     let i = range.start;
     while (i < range.end) {
       let j = i + 1;
       while (j < range.end && styled.bold[j] === styled.bold[i]) j++;
-      const pieceText = styled.plain.slice(i, j);
-      doc.setFont(family, styled.bold[i] ? 'bold' : 'normal');
+      const style = styled.bold[i] ? 'bold' : 'normal';
+      const pieceText = renderPlain.slice(i, j);
+      doc.setFont(family, style);
       doc.setFontSize(fontSize);
       doc.setTextColor(textColor[0], textColor[1], textColor[2]);
       doc.text(pieceText, currentX, yCursor);
-      currentX += doc.getTextWidth(pieceText);
+      currentX += measurePdfWidth(doc, pieceText, family, style, fontSize);
       i = j;
     }
   };
