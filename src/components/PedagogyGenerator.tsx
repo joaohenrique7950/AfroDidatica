@@ -4,7 +4,14 @@ import { translations } from '../utils/translations';
 import { Sparkles, FileText, Check, ChevronRight, AlertCircle, Edit3, Save, Download, Globe } from 'lucide-react';
 import { generatePedagogyPDF } from '../utils/pdfGenerator';
 import { translateText, WORLD_LANGUAGES } from '../utils/translator';
-import { buildPedagogyPayload, defaultDurationFor } from '../utils/generationPayloads';
+import {
+  buildPedagogyPayload,
+  defaultDurationFor,
+  PEDAGOGY_DURATION_LIMITS,
+  pedagogyFieldErrorMessage,
+  validatePedagogyFields,
+  type PedagogyFieldError
+} from '../utils/generationPayloads';
 import { aiMaterialNotice } from '../utils/aiNotice';
 
 interface PedagogyGeneratorProps {
@@ -36,6 +43,8 @@ export default function PedagogyGenerator({
   const [curriculum, setCurriculum] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // Invalid field found before sending; the request is not made while it is set.
+  const [fieldError, setFieldError] = useState<PedagogyFieldError | null>(null);
   
   // Storage for the active editable AI-generated content
   const [aiDraft, setAiDraft] = useState<string | null>(null);
@@ -59,6 +68,16 @@ export default function PedagogyGenerator({
       setErrorMsg(language === 'pt' ? "Selecione primeiro um ponto no mapa." : "Please select a historical point on the map first.");
       return;
     }
+
+    // Validate before touching any state, so an invalid value keeps the current draft,
+    // title and selections and no request is sent.
+    const invalid = validatePedagogyFields({ format, duration, curriculum });
+    if (invalid) {
+      setFieldError(invalid);
+      document.getElementById(invalid.field === 'duration' ? 'input-peds-duration' : 'input-peds-curriculum')?.focus();
+      return;
+    }
+    setFieldError(null);
 
     setLoading(true);
     setErrorMsg(null);
@@ -245,6 +264,7 @@ export default function PedagogyGenerator({
                     setDuration(defaultDurationFor(next));
                   }
                   setFormat(next);
+                  setFieldError(null);
                 }}
                 className="bg-white border border-[#d5cebf] text-[#2c231e] text-[11.5px] rounded p-2.5 outline-none focus:border-[#7a2c22] transition-colors cursor-pointer"
               >
@@ -256,17 +276,30 @@ export default function PedagogyGenerator({
 
             {/* Class Duration choice */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] text-[#211a15] font-bold uppercase tracking-wider font-mono">
-                {t.durationLabel}
+              <label htmlFor="input-peds-duration" className="text-[10px] text-[#211a15] font-bold uppercase tracking-wider font-mono">
+                {t.durationLabel} ({t[PEDAGOGY_DURATION_LIMITS[format].unit]})
               </label>
               <input
                 id="input-peds-duration"
                 type="number"
+                min={format === 'didactic_sequence' ? 1 : 5}
+                max={format === 'didactic_sequence' ? 12 : 480}
+                step={1}
                 value={duration}
-                onChange={(e) => setDuration(e.target.value)}
+                onChange={(e) => {
+                  setDuration(e.target.value);
+                  if (fieldError?.field === 'duration') setFieldError(null);
+                }}
+                aria-invalid={fieldError?.field === 'duration'}
+                aria-describedby={fieldError?.field === 'duration' ? 'error-peds-duration' : undefined}
                 placeholder={format === 'didactic_sequence' ? "3" : "50"}
                 className="bg-white border border-[#d5cebf] text-[#2c231e] text-[11.5px] rounded p-2.5 outline-none focus:border-[#7a2c22] font-mono"
               />
+              {fieldError?.field === 'duration' && (
+                <p id="error-peds-duration" role="alert" className="text-[10.5px] text-[#9c2b2b]">
+                  {pedagogyFieldErrorMessage(fieldError, language)}
+                </p>
+              )}
             </div>
           </div>
 
@@ -279,10 +312,20 @@ export default function PedagogyGenerator({
               id="input-peds-curriculum"
               type="text"
               value={curriculum}
-              onChange={(e) => setCurriculum(e.target.value)}
+              onChange={(e) => {
+                setCurriculum(e.target.value);
+                if (fieldError?.field === 'curriculum') setFieldError(null);
+              }}
+              aria-invalid={fieldError?.field === 'curriculum'}
+              aria-describedby={fieldError?.field === 'curriculum' ? 'error-peds-curriculum' : undefined}
               placeholder={t.curriculumPlaceholder}
               className="bg-white border border-[#d5cebf] text-[#2c231e] text-[11.5px] rounded p-2.5 outline-none focus:border-[#7a2c22]"
             />
+            {fieldError?.field === 'curriculum' && (
+              <p id="error-peds-curriculum" role="alert" className="text-[10.5px] text-[#9c2b2b]">
+                {pedagogyFieldErrorMessage(fieldError, language)}
+              </p>
+            )}
           </div>
 
           {/* Prompt modifiers explanation of grounding values */}

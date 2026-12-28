@@ -14,11 +14,18 @@ import { GENERATION_LANGUAGES, languageNameFor } from '../server/utils/language'
 import { pedagogySystemInstruction, HEADINGS } from '../server/prompts/pedagogy.prompt';
 import { buildDataBlock } from '../server/prompts/context';
 import { findPoint, corpusSize } from '../server/corpus/registry';
-import { PEDAGOGICAL_FORMATS } from '../server/validation/requests';
+import { PEDAGOGICAL_FORMATS, DURATION_RULES, TEXT_LIMITS } from '../server/validation/requests';
 import { WORLD_LANGUAGES } from '../src/utils/translator';
 import { defaultHistoricalPoints } from '../src/data/defaultDataset';
 import { polarisHistoricalPoints } from '../src/data/polarisPoints';
-import { buildPedagogyPayload, buildQuizPayload } from '../src/utils/generationPayloads';
+import {
+  buildPedagogyPayload,
+  buildQuizPayload,
+  validatePedagogyFields,
+  pedagogyFieldErrorMessage,
+  PEDAGOGY_DURATION_LIMITS,
+  PEDAGOGY_CURRICULUM_MAX
+} from '../src/utils/generationPayloads';
 import { buildPrintHtml } from '../src/utils/printTemplate';
 import { escapeHtml } from '../src/utils/escapeHtml';
 import {
@@ -991,6 +998,99 @@ test('T13 invalid limit configuration stops the process at startup', { timeout: 
   assert.notStrictEqual(code, 0);
   assert.match(output, /AF_RATE_AGGREGATE must be an integer/);
   assert.ok(!output.includes('Server successfully running'));
+});
+
+// ==== AF-23 =================================================================================
+// The pedagogy form refuses, before any request, the values the server would refuse.
+
+const af23Input = (format: (typeof PEDAGOGICAL_FORMATS)[number], duration: string, curriculum = '') => ({
+  outputLanguage: 'pt',
+  uiLanguage: 'pt',
+  point: defaultHistoricalPoints[0],
+  format,
+  duration,
+  gradeLevel: 'high' as const,
+  curriculum,
+  selectedDocId: null,
+  selectedBibId: null,
+  focusTopics: []
+});
+
+test('AF-23 client duration and curriculum limits match the server contract', () => {
+  for (const format of PEDAGOGICAL_FORMATS) {
+    assert.deepStrictEqual(PEDAGOGY_DURATION_LIMITS[format], { ...DURATION_RULES[format] }, format);
+  }
+  assert.strictEqual(PEDAGOGY_CURRICULUM_MAX, TEXT_LIMITS.curriculum);
+});
+
+test('AF-23 invalid duration or curriculum builds no payload and yields a field message', () => {
+  const cases: Array<[(typeof PEDAGOGICAL_FORMATS)[number], string, string, 'duration' | 'curriculum', string]> = [
+    ['lesson_plan', '', '', 'duration', '480'],
+    ['lesson_plan', '4', '', 'duration', '480'],
+    ['lesson_plan', '481', '', 'duration', '480'],
+    ['activity', '50.5', '', 'duration', '480'],
+    ['activity', '-5', '', 'duration', '480'],
+    ['didactic_sequence', '0', '', 'duration', '12'],
+    ['didactic_sequence', '13', '', 'duration', '12'],
+    ['didactic_sequence', '2.5', '', 'duration', '12'],
+    ['didactic_sequence', '', '', 'duration', '12'],
+    ['lesson_plan', '50', 'x'.repeat(301), 'curriculum', '300'],
+    ['didactic_sequence', '3', ` ${'y'.repeat(301)} `, 'curriculum', '300']
+  ];
+  for (const [format, duration, curriculum, field, limit] of cases) {
+    const label = `${format}/${JSON.stringify(duration)}/${curriculum.length}`;
+    assert.strictEqual(buildPedagogyPayload(af23Input(format, duration, curriculum)), null, label);
+    const error = validatePedagogyFields({ format, duration, curriculum });
+    assert.ok(error, label);
+    assert.strictEqual(error!.field, field, label);
+    for (const lang of ['pt', 'en', 'fr', 'es', 'yo']) {
+      const message = pedagogyFieldErrorMessage(error!, lang);
+      assert.ok(message.includes(limit), `${label}/${lang}: ${message}`);
+    }
+  }
+  const sample = validatePedagogyFields({ format: 'lesson_plan', duration: '4', curriculum: '' })!;
+  assert.strictEqual(pedagogyFieldErrorMessage(sample, 'yo'), pedagogyFieldErrorMessage(sample, 'en'), 'English fallback');
+});
+
+test('AF-23 boundary values build a payload the server accepts, with the unit of the format', async () => {
+  useStub(okText());
+  const a = await app();
+  const cases: Array<[(typeof PEDAGOGICAL_FORMATS)[number], string, string, number, 'minutes' | 'lessons']> = [
+    ['lesson_plan', '5', '', 5, 'minutes'],
+    ['lesson_plan', '480', '', 480, 'minutes'],
+    ['activity', '5', '   ', 5, 'minutes'],
+    ['activity', '480', 'z'.repeat(300), 480, 'minutes'],
+    ['didactic_sequence', '1', '', 1, 'lessons'],
+    ['didactic_sequence', '12', '', 12, 'lessons'],
+    ['lesson_plan', '50', 'c'.repeat(300), 50, 'minutes'],
+    ['lesson_plan', '50', '', 50, 'minutes'],
+    ['didactic_sequence', '3', 'BNCC', 3, 'lessons']
+  ];
+  for (const [format, duration, curriculum, value, unit] of cases) {
+    const label = `${format}/${duration}/${curriculum.length}`;
+    assert.strictEqual(validatePedagogyFields({ format, duration, curriculum }), null, label);
+    const payload = buildPedagogyPayload(af23Input(format, duration, curriculum));
+    assert.ok(payload, label);
+    assert.deepStrictEqual(payload!.duration, { value, unit }, label);
+    const res = await post(a.baseUrl, PEDAGOGY, payload);
+    assert.strictEqual(res.status, 200, `${label}: ${res.text}`);
+  }
+});
+
+test('AF-23 the server still refuses out-of-range values on its own', async () => {
+  useStub(okText());
+  const a = await app();
+  const refused: Array<Record<string, unknown>> = [
+    { duration: { value: 4, unit: 'minutes' } },
+    { duration: { value: 481, unit: 'minutes' } },
+    { format: 'didactic_sequence', duration: { value: 0, unit: 'lessons' } },
+    { format: 'didactic_sequence', duration: { value: 13, unit: 'lessons' } },
+    { curriculum: 'x'.repeat(301) }
+  ];
+  for (const overrides of refused) {
+    const res = await post(a.baseUrl, PEDAGOGY, validPedagogy(overrides));
+    assert.strictEqual(res.status, 400, JSON.stringify(overrides).slice(0, 80));
+  }
 });
 
 // ==== T14 ===================================================================================
