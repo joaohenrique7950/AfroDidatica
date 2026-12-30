@@ -6,8 +6,8 @@
 </picture>
 
 
-# AfroDidática — Plataforma de Análise Histórica Georreferenciada e Inteligência Curricular. (Protótipo)
-### AfroDidactics — Georeferenced Historical Analysis & Curricular Intelligence Platform (Prototype)
+# AfroDidática — Ferramenta de Análise Histórica Georreferenciada e Inteligência Curricular
+### AfroDidactics — Georeferenced Historical Analysis & Curricular Intelligence Tool
 
 ---
 
@@ -20,7 +20,9 @@
 
 # Versão em Português
 
-O **AfroDidática** é uma plataforma acadêmica e pedagógica avançada de código aberto projetada para o ensino de História da África Antiga e Medieval. O sistema integra visualização georreferenciada avançada (Modelagem GIS e Polígonos de Voronoi Dinâmicos), indexação de fontes documentais primárias apoiada pela base histórica Seshat, e um motor gerador de currículos e planos de aula estruturados por inteligência artificial fundamentada.
+O **AfroDidática** é uma ferramenta acadêmica e pedagógica de código aberto projetada para o ensino de História da África Antiga e Medieval. O sistema integra visualização georreferenciada avançada (Modelagem GIS e Polígonos de Voronoi Dinâmicos), indexação de fontes documentais primárias apoiada pela base histórica Seshat, e um motor gerador de currículos e planos de aula estruturados por inteligência artificial fundamentada.
+
+![Parceiros: Regent’s Park College, Universidade de Oxford; Departamento de História da Universidade Federal de Viçosa (DHI · UFV); Laboratório de Ensino de História e Humanidades Digitais (LEHD).](./docs/brand/institutional-partners-pt.png)
 
 ## 1. Objetivo Pedagógico
 
@@ -157,50 +159,62 @@ O projeto utiliza uma pilha full-stack focada em performance, portabilidade e fi
 
 ## 6. Instruções de Instalação e Execução Local
 
-Siga os passos abaixo para implantar a plataforma em seu ambiente de desenvolvimento ou produção:
+Siga os passos abaixo para instalar e executar o AfroDidática localmente, em modo de desenvolvimento ou utilizando a compilação de produção.
 
 ### Pré-requisitos
-*   Node.js (versão 18.x ou superior recomendada)
-*   npm (gerenciador de dependências de pacotes do Node)
+*   Git
+*   Node.js 22 (versão utilizada pela integração contínua em Windows e Linux)
+*   npm (incluído com o Node.js)
 
 ### 1. Clonar o Repositório
 ```bash
-git clone https://github.com/joaohenrique7950/AfroDidatica-.git
-cd AfroDidatica-
+git clone https://github.com/joaohenrique7950/AfroDidatica.git
+cd AfroDidatica
 ```
 
-### 2. Configurar as Variáveis de Ambiente
-Crie um arquivo `.env` na raiz do projeto baseado no `.env.example`:
+### 2. Instalar as Dependências
+Na raiz do repositório, utilize o arquivo de dependências travado:
 ```bash
-cp .env.example .env
+npm ci
 ```
-Edite o arquivo `.env` e configure sua chave secreta da API do Gemini:
+
+### 3. Configurar o Ambiente (Opcional)
+A aplicação pode iniciar sem uma chave Gemini. Para usar a geração de materiais pedagógicos e quizzes por IA, crie um arquivo `.env` na raiz usando `.env.example` como referência e configure sua própria chave:
+
 ```env
-GEMINI_API_KEY="AIzaSyYourActualKeyHere..."
-APP_URL="http://localhost:3000"
+GEMINI_API_KEY=
 ```
 
-### 3. Instalar Dependências do Sistema
-```bash
-npm install
-```
+Preencha esse valor somente se você tiver uma chave válida. Sem ela, os recursos que solicitam geração por IA ficam indisponíveis, mas o servidor pode iniciar. Nunca publique sua chave de API. A porta padrão do servidor é 3000; para utilizar outra, configure `PORT` no ambiente ou no arquivo `.env`.
 
 ### 4. Executar em Modo de Desenvolvimento
+Em um terminal sem `NODE_ENV=production`, execute:
 ```bash
 npm run dev
 ```
-O servidor de desenvolvimento iniciará localmente e a aplicação estará acessível através do endereço:
-**`http://localhost:3000`**
+Abra **http://localhost:3000** no navegador (ou a porta configurada).
 
-### 5. Compilar para Produção (Build)
-Para compilar tanto as páginas estáticas com árvores otimizadas de balanço quanto o backend empacotado em CJS:
+### 5. Compilar e Executar em Modo de Produção
+Primeiro, compile o frontend e o servidor:
 ```bash
 npm run build
 ```
-As saídas otimizadas serão geradas na pasta `/dist`. Para iniciar o sistema em produção:
+O build gera os artefatos em `dist/`, incluindo o servidor `dist/server.cjs`. Para servir os artefatos compilados, use explicitamente o modo de produção.
+
+**Linux/macOS (Bash):**
 ```bash
+NODE_ENV=production npm start
+```
+
+**Windows (PowerShell):**
+```powershell
+$env:NODE_ENV = "production"
 npm start
 ```
+
+Acesse **http://localhost:3000** (ou a porta configurada). Use um terminal separado para o modo de produção; ao terminar, feche-o antes de voltar ao desenvolvimento.
+
+O modo de produção descrito aqui é uma execução local do build, não um guia de implantação pública.
 
 ---
 
@@ -216,9 +230,11 @@ As bases informacionais e os documentos probatórios foram mapeados a partir de 
 
 # English Version
 
-# AfroDidactics — Georeferenced Historical Analysis & Curricular Intelligence Platform
+# AfroDidactics — Georeferenced Historical Analysis & Curricular Intelligence Tool
 
-**AfroDidactics** is an advanced open-source academic and pedagogical platform designed for teaching Ancient and Medieval African History. The system integrates advanced georeferenced visualization (GIS Modeling & Dynamic Voronoi Polygons), primary documentary source indexing supported by the Seshat historical database, and a dynamic curriculum and lesson plan generator structured by grounded generative artificial intelligence.
+**AfroDidactics** is an open-source academic and pedagogical tool designed for teaching Ancient and Medieval African History. The system integrates advanced georeferenced visualization (GIS Modeling & Dynamic Voronoi Polygons), primary documentary source indexing supported by the Seshat historical database, and a dynamic curriculum and lesson plan generator structured by grounded generative artificial intelligence.
+
+![Partners: Regent’s Park College, University of Oxford; Department of History, Federal University of Viçosa (DHI · UFV); Laboratory for History Teaching and Digital Humanities (LEHD).](./docs/brand/institutional-partners-en.png)
 
 ## 1. Pedagogical Objective
 
@@ -355,50 +371,62 @@ The platform architecture focuses on performance, portability, and robust implem
 
 ## 6. Installation and Local Execution
 
-Follow these steps to deploy and run the platform in your local system:
+Follow these steps to install and run AfroDidática locally, in development mode or using the production build.
 
 ### Prerequisites
-*   Node.js (version 18.x or later highly recommended)
-*   npm (built-in Node package manager)
+*   Git
+*   Node.js 22 (the version used by continuous integration on Windows and Linux)
+*   npm (included with Node.js)
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/joaohenrique7950/AfroDidatica-.git
-cd AfroDidatica-
+git clone https://github.com/joaohenrique7950/AfroDidatica.git
+cd AfroDidatica
 ```
 
-### 2. Configure Environment Variables
-Create a new `.env` file from `.env.example`:
+### 2. Install Dependencies
+From the repository root, install the locked dependencies:
 ```bash
-cp .env.example .env
+npm ci
 ```
-Edit `.env` to include your secure Gemini API credentials:
+
+### 3. Configure the Environment (Optional)
+The application can start without a Gemini API key. To enable AI-generated teaching materials and quizzes, create a `.env` file in the repository root using `.env.example` as a reference and configure your own key:
+
 ```env
-GEMINI_API_KEY="AIzaSyYourActualKeyHere..."
-APP_URL="http://localhost:3000"
+GEMINI_API_KEY=
 ```
 
-### 3. Install NPM Dependencies
-```bash
-npm install
-```
+Fill in this value only if you have a valid key. Without it, features that request AI generation are unavailable, but the server can start. Never publish your API key. The default server port is 3000; to use another port, configure `PORT` in the environment or in the `.env` file.
 
-### 4. Boot Up the Development Server
+### 4. Run in Development Mode
+In a terminal without `NODE_ENV=production`, run:
 ```bash
 npm run dev
 ```
-Open your browser and navigate to:
-**`http://localhost:3000`**
+Open **http://localhost:3000** in your browser (or the configured port).
 
-### 5. Build for Production
-To generate pre-compiled static assets and CJS node server packages:
+### 5. Build and Run in Production Mode
+First, build the frontend and server:
 ```bash
 npm run build
 ```
-Optimized assets will be written to `/dist`. Start the production instance:
+The build generates artifacts in `dist/`, including the server at `dist/server.cjs`. To serve the built artifacts, explicitly use production mode.
+
+**Linux/macOS (Bash):**
 ```bash
+NODE_ENV=production npm start
+```
+
+**Windows (PowerShell):**
+```powershell
+$env:NODE_ENV = "production"
 npm start
 ```
+
+Open **http://localhost:3000** (or the configured port). Use a separate terminal for production mode; close it when finished before returning to development.
+
+The production mode described here is a local execution of the build, not a public deployment guide.
 
 ---
 
