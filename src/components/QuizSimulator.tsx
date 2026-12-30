@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { HistoricalPoint, Language } from '../types';
 import { translations } from '../utils/translations';
 import { BrainCircuit, Trophy, CheckCircle2, XCircle, RotateCcw, AlertTriangle, ArrowRight, Sparkles } from 'lucide-react';
@@ -31,6 +31,8 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
   const [isAnswered, setIsAnswered] = useState<boolean>(false);
   const [score, setScore] = useState<number>(0);
   const [quizFinished, setQuizFinished] = useState<boolean>(false);
+  const requestEpoch = useRef(0);
+  const requestFocus = JSON.stringify(onboardingFocus);
 
   const t = translations[language];
 
@@ -186,7 +188,8 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       description: "Gere mini-quizzes interativos baseados nos dados empíricos deste reino para fixar novos conhecimentos acadêmicos em sala.",
       generateBtn: "Gerar Novas Questões com IA",
       generating: "Formulando testes com a IA...",
-      offlineNotice: "⚠️ Chave de IA não configurada ou erro de rede. Rodando em Modo de Simulação Local Offline.",
+      aiRetainedNotice: "Não foi possível gerar novas questões. As questões anteriores geradas por IA foram mantidas.",
+      localRetainedNotice: "Não foi possível gerar novas questões. As questões locais foram mantidas.",
       questionHeader: "Questão",
       of: "de",
       next: "Próxima Questão",
@@ -205,7 +208,8 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       description: "Generate interactive diagnostic questionnaires based on empirical indicators of this kingdom to test classroom reading comprehension.",
       generateBtn: "Generate Classroom Quiz (AI)",
       generating: "Formulating quiz using AI...",
-      offlineNotice: "⚠️ AI Key missing. Running in Offline Local Simulator Mode.",
+      aiRetainedNotice: "Unable to generate new questions. Previous AI-generated questions were retained.",
+      localRetainedNotice: "Unable to generate new questions. Local questions were retained.",
       questionHeader: "Question",
       of: "of",
       next: "Next Question",
@@ -224,7 +228,8 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       description: "Créez de petits questionnaires fondés sur les sources historiques et archéologiques de ce site.",
       generateBtn: "Générer un Quiz par IA",
       generating: "Génération par l'IA...",
-      offlineNotice: "⚠️ Clé non configurée. Fonctionnement en Mode Simulation Locale.",
+      aiRetainedNotice: "Impossible de générer de nouvelles questions. Les questions précédemment générées par l'IA ont été conservées.",
+      localRetainedNotice: "Impossible de générer de nouvelles questions. Les questions locales ont été conservées.",
       questionHeader: "Question",
       of: "sur",
       next: "Question Suivante",
@@ -243,7 +248,8 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       description: "Genere evaluaciones de opción múltiple fundadas en las evidencias empíricas de este imperio medieval.",
       generateBtn: "Generar Auto-Evaluación (IA)",
       generating: "Construyendo preguntas con IA...",
-      offlineNotice: "⚠️ Clave ausente. Corriendo en Modo Evaluador Local Autónomo.",
+      aiRetainedNotice: "No se pudieron generar nuevas preguntas. Se conservaron las preguntas anteriores generadas por IA.",
+      localRetainedNotice: "No se pudieron generar nuevas preguntas. Se conservaron las preguntas locales.",
       questionHeader: "Pregunta",
       of: "de",
       next: "Siguiente Pregunta",
@@ -260,6 +266,13 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
   };
 
   const l = labels[language] || labels['pt'];
+
+  // Only requests from the currently committed quiz context may change its state.
+  useLayoutEffect(() => {
+    setLoading(false);
+    setError(null);
+    return () => { requestEpoch.current += 1; };
+  }, [point, language, outputLanguage, requestFocus]);
 
   // Handle building quiz automatically
   useEffect(() => {
@@ -326,6 +339,7 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
 
   const triggerAiQuiz = async () => {
     if (!point) return;
+    const requestId = ++requestEpoch.current;
     setLoading(true);
     setError(null);
 
@@ -341,6 +355,7 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
       }
 
       const data = await resp.json();
+      if (requestId !== requestEpoch.current) return;
       if (data.questions && Array.isArray(data.questions) && data.questions.length > 0) {
         setQuestions(data.questions);
         setQuestionsFromAi(true);
@@ -353,10 +368,11 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
         throw new Error("Invalid schema received");
       }
     } catch (err) {
-      console.warn("AI Quiz generation fallback triggered, running offline catalog", err);
-      setError(l.offlineNotice);
+      if (requestId !== requestEpoch.current) return;
+      console.warn("AI quiz generation failed; preserving displayed questions", err);
+      setError(questionsFromAi ? l.aiRetainedNotice : l.localRetainedNotice);
     } finally {
-      setLoading(false);
+      if (requestId === requestEpoch.current) setLoading(false);
     }
   };
 
@@ -423,7 +439,7 @@ export default function QuizSimulator({ language, outputLanguage, point, onboard
         </button>
       </div>
 
-      {/* Error / Offline Simulator Warning */}
+      {/* Generation status warning */}
       {error && (
         <div className="mb-4 bg-amber-50/50 text-[#8c6731] text-[10.5px] p-2.5 rounded border border-[#ebdcc5] text-left leading-relaxed">
           {error}
